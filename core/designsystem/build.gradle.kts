@@ -1,12 +1,12 @@
-// PennyWise's theme, design tokens and fonts. Depends on no project module.
+// FinSight's theme, design tokens and fonts. Depends on no project module.
 // See docs/architecture.md for what belongs here.
 plugins {
-    id("pennywise.android.compose-library")
+    id("finsight.android.compose-library")
     alias(libs.plugins.dependency.analysis)
 }
 
 android {
-    namespace = "com.pennywiseai.core.designsystem"
+    namespace = "com.finsight.core.designsystem"
 }
 
 dependencies {

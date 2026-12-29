@@ -1,6 +1,6 @@
-# Allowed edges between top-level packages of com.pennywiseai.tracker, one
+# Allowed edges between top-level packages of com.finsight.tracker, one
 # "from -> to" per line. "(root)" is the root package (MainActivity,
-# PennyWiseApplication). PackageEdgeRatchetTest fails on an edge that is not
+# FinSightApplication). PackageEdgeRatchetTest fails on an edge that is not
 # listed here, so the package graph can only shrink.
 #
 # An edge exists when a file in package "from" imports, or names by its fully

@@ -1,9 +1,9 @@
-package com.pennywiseai.parser.core.bank
+package com.finsight.parser.core.bank
 
-import com.pennywiseai.parser.core.TransactionType
-import com.pennywiseai.parser.core.test.ExpectedTransaction
-import com.pennywiseai.parser.core.test.ParserTestCase
-import com.pennywiseai.parser.core.test.ParserTestUtils
+import com.finsight.parser.core.TransactionType
+import com.finsight.parser.core.test.ExpectedTransaction
+import com.finsight.parser.core.test.ParserTestCase
+import com.finsight.parser.core.test.ParserTestUtils
 import org.junit.jupiter.api.*
 import java.math.BigDecimal
 

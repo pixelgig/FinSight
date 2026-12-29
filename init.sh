@@ -126,12 +126,12 @@ verify_app() {
   run ./gradlew :app:testStandardDebugUnitTest :core:designsystem:testDebugUnitTest :feature:exchangerates:testDebugUnitTest :feature:learnedcategories:testDebugUnitTest :shared:testAndroidHostTest
 }
 
-# :shared and every core/* or feature/* module built with a pennywise.kmp.* plugin.
+# :shared and every core/* or feature/* module built with a finsight.kmp.* plugin.
 kmp_modules() {
   local script dir
   echo ":shared"
   for script in core/*/build.gradle.kts feature/*/build.gradle.kts; do
-    if grep -q 'id("pennywise\.kmp\.' "$script"; then
+    if grep -q 'id("finsight\.kmp\.' "$script"; then
       dir="${script%/build.gradle.kts}"
       echo ":${dir//\//:}"
     fi

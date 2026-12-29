@@ -1,10 +1,10 @@
-import com.pennywiseai.parser.core.TransactionType
-import com.pennywiseai.parser.core.bank.DohaBankParser
-import com.pennywiseai.parser.core.bank.QNBParser
-import com.pennywiseai.parser.core.test.ExpectedTransaction
-import com.pennywiseai.parser.core.test.ParserTestCase
-import com.pennywiseai.parser.core.test.ParserTestUtils
-import com.pennywiseai.parser.core.test.SimpleTestCase
+import com.finsight.parser.core.TransactionType
+import com.finsight.parser.core.bank.DohaBankParser
+import com.finsight.parser.core.bank.QNBParser
+import com.finsight.parser.core.test.ExpectedTransaction
+import com.finsight.parser.core.test.ParserTestCase
+import com.finsight.parser.core.test.ParserTestUtils
+import com.finsight.parser.core.test.SimpleTestCase
 import org.junit.jupiter.api.DynamicTest
 import org.junit.jupiter.api.TestFactory
 import java.math.BigDecimal

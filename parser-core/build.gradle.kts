@@ -1,16 +1,16 @@
-// Pure Kotlin, no Android target: pennywise.kmp.base, not pennywise.kmp.library.
+// Pure Kotlin, no Android target: finsight.kmp.base, not finsight.kmp.library.
 plugins {
-    id("pennywise.kmp.base")
+    id("finsight.kmp.base")
     `maven-publish`
     alias(libs.plugins.dependency.analysis)
 }
 
-group = "com.pennywiseai"
+group = "com.finsight"
 version = "0.1.0-SNAPSHOT"
 
 kotlin {
     jvm()
-    // The published iOS targets, declared on every host (pennywise.kmp.base adds
+    // The published iOS targets, declared on every host (finsight.kmp.base adds
     // its two on Macs only), plus the Intel simulator.
     iosX64()
     iosArm64()

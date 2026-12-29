@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Widget picker preview for the 2x2 Challenge widget: two days clean, one missed,
-     today still to settle, three to come. Theme.Pennywisecompose has a night variant.
+     today still to settle, three to come. Theme.FinSightcompose has a night variant.
      android:tint, not app:tint: a picker preview is RemoteViews, which has no AppCompat.
      The days to come are a dimmed solid tint: a translucent tint (colorControlHighlight)
      drew them solid white in the dark picker. -->
@@ -12,7 +12,7 @@
     android:gravity="center"
     android:orientation="vertical"
     android:padding="16dp"
-    android:theme="@style/Theme.Pennywisecompose"
+    android:theme="@style/Theme.FinSightcompose"
     tools:ignore="UseAppTint">
 
     <TextView

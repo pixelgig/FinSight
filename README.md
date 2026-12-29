@@ -1,16 +1,26 @@
-# FinSight Android preview
+# FinSight
 
-Modified 29 December 2026 from [PennyWise v2.30.1](https://github.com/sarim2000/pennywiseai-tracker) by Sarim Ahmed and contributors. Independent development build under AGPL-3.0. See LICENSE and TRADEMARKS.md. The upstream README, privacy document and store listings describe the original project.
+An offline Android finance app for tracking spending, accounts, bills and budgets. Import bank statements, review SMS suggestions and organize transactions with custom rules.
 
-## Changes
+[Download the Android preview](https://github.com/pixelgig/FinSight/raw/main/downloads/FinSight.apk)
 
-* Separate application ID, launcher and Glass and Paper palettes.
-* Offline manifest with direct internet access removed. Network integrations and model downloads are unavailable. Opening other apps and sharing files can still send information off device.
-* Review suggestions in Automatic tracking → Unrecognized SMS from learned token weights and nine bank patterns. Hints do not write transactions. Existing automatic tracking still records supported transactions.
-* Axis and Kotak savings PDF support with balance checks alongside the upstream Slice parser. Review dates, account type, transfers and duplicates before importing. PDF layouts vary.
+## Getting started
 
-## Build and check
+Open **Settings → Automatic tracking** to choose a scan period. SMS access is optional. Use **Import statement** to preview records from a PDF, CSV or Excel file. Check account types and transfers before accepting the import.
 
-Use JDK 21, Android SDK 37.1, build tools 36.0.0 and Gradle 9.9.3. Set ANDROID_HOME and JAVA_HOME. Run gradle :app:assembleFdroidDebug --no-configuration-cache from this directory. Find APKs under app/build/outputs/apk. Run bash finsight-tests/run.sh for synthetic checks.
+Choose **Glass** or **Paper** in **Settings → Appearance**. The eye control hides balances. Tap the spending comparison to expand its chart.
 
-The private training inputs are excluded. Test with synthetic data first. Debug builds allow debugging and are intended for private testing only. Keep Play Protect enabled. If SMS access is unavailable use statement import. Back up before changing builds or signing keys.
+## Build
+
+Use JDK 21, Android SDK 37.1 and Android Build Tools 36.0.0. Set JAVA_HOME and ANDROID_HOME and run the following from the repository root.
+
+```sh
+./gradlew :app:assembleFdroidDebug
+bash finsight-tests/run.sh
+```
+
+The preview uses the Android debug signing configuration. Each development environment generates its own key. Direct network access is disabled, including model downloads and external AI connections.
+
+## License
+
+[AGPL-3.0](LICENSE) · [Copyright and attribution](NOTICE.md)

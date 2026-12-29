@@ -1,5 +1,5 @@
-import com.pennywiseai.tracker.presentation.unrecognized.BankHints;
-import com.pennywiseai.tracker.data.statement.SavingsRows;
+import com.finsight.tracker.presentation.unrecognized.BankHints;
+import com.finsight.tracker.data.statement.SavingsRows;
 class Smoke {
     static int count;
     static void check(boolean ok){if(!ok)throw new AssertionError(count); count++;}

@@ -1,8 +1,8 @@
-package com.pennywiseai.parser.core.bank
+package com.finsight.parser.core.bank
 
-import com.pennywiseai.parser.core.test.ExpectedTransaction
-import com.pennywiseai.parser.core.test.ParserTestCase
-import com.pennywiseai.parser.core.test.ParserTestUtils
+import com.finsight.parser.core.test.ExpectedTransaction
+import com.finsight.parser.core.test.ParserTestCase
+import com.finsight.parser.core.test.ParserTestUtils
 import org.junit.jupiter.api.*
 import java.math.BigDecimal
 
@@ -26,7 +26,7 @@ class PriorbankParserTest {
                 expected = ExpectedTransaction(
                     amount = BigDecimal("12.90"),
                     currency = "BYN",
-                    type = com.pennywiseai.parser.core.TransactionType.EXPENSE,
+                    type = com.finsight.parser.core.TransactionType.EXPENSE,
                     merchant = "KFC Zavod",
                     accountLast4 = "6666",
                     balance = BigDecimal("947.09")
@@ -41,7 +41,7 @@ class PriorbankParserTest {
                 expected = ExpectedTransaction(
                     amount = BigDecimal("19.98"),
                     currency = "BYN",
-                    type = com.pennywiseai.parser.core.TransactionType.EXPENSE,
+                    type = com.finsight.parser.core.TransactionType.EXPENSE,
                     merchant = "AZS N55",
                     accountLast4 = "6666",
                     balance = BigDecimal("997.86")
@@ -56,7 +56,7 @@ class PriorbankParserTest {
                 expected = ExpectedTransaction(
                     amount = BigDecimal("8.00"),
                     currency = "BYN",
-                    type = com.pennywiseai.parser.core.TransactionType.EXPENSE,
+                    type = com.finsight.parser.core.TransactionType.EXPENSE,
                     merchant = "MOBILE BANK",
                     accountLast4 = "6666",
                     balance = BigDecimal("250.70")
@@ -71,7 +71,7 @@ class PriorbankParserTest {
                 expected = ExpectedTransaction(
                     amount = BigDecimal("5.00"),
                     currency = "BYN",
-                    type = com.pennywiseai.parser.core.TransactionType.EXPENSE,
+                    type = com.finsight.parser.core.TransactionType.EXPENSE,
                     merchant = "PT TSENTR TORGOVLI I U",
                     accountLast4 = "1234",
                     balance = BigDecimal("120.50")
@@ -84,7 +84,7 @@ class PriorbankParserTest {
                 expected = ExpectedTransaction(
                     amount = BigDecimal("70.00"),
                     currency = "BYN",
-                    type = com.pennywiseai.parser.core.TransactionType.EXPENSE,
+                    type = com.finsight.parser.core.TransactionType.EXPENSE,
                     merchant = "P2P SDBO NO FEE",
                     accountLast4 = "1234",
                     balance = BigDecimal("50.50")
@@ -97,7 +97,7 @@ class PriorbankParserTest {
                 expected = ExpectedTransaction(
                     amount = BigDecimal("70.00"),
                     currency = "BYN",
-                    type = com.pennywiseai.parser.core.TransactionType.INCOME,
+                    type = com.finsight.parser.core.TransactionType.INCOME,
                     merchant = null,
                     accountLast4 = "1234",
                     balance = BigDecimal("190.50")
@@ -110,7 +110,7 @@ class PriorbankParserTest {
                 expected = ExpectedTransaction(
                     amount = BigDecimal("12.99"),
                     currency = "USD",
-                    type = com.pennywiseai.parser.core.TransactionType.EXPENSE,
+                    type = com.finsight.parser.core.TransactionType.EXPENSE,
                     accountLast4 = "1234",
                     balance = BigDecimal("80.00")
                 )
@@ -122,7 +122,7 @@ class PriorbankParserTest {
                 expected = ExpectedTransaction(
                     amount = BigDecimal("5.00"),
                     currency = "BYN",
-                    type = com.pennywiseai.parser.core.TransactionType.EXPENSE,
+                    type = com.finsight.parser.core.TransactionType.EXPENSE,
                     merchant = "SHOP"
                 )
             ),

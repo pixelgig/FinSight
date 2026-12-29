@@ -1,15 +1,15 @@
-// pennywise.kmp.library sets the targets (android, plus iosArm64 and
-// iosSimulatorArm64 on Mac hosts) and pennywise.kmp.room the Room compiler per target.
+// finsight.kmp.library sets the targets (android, plus iosArm64 and
+// iosSimulatorArm64 on Mac hosts) and finsight.kmp.room the Room compiler per target.
 plugins {
-    id("pennywise.kmp.library")
-    id("pennywise.kmp.room")
+    id("finsight.kmp.library")
+    id("finsight.kmp.room")
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.dependency.analysis)
 }
 
 kotlin {
     android {
-        namespace = "com.pennywiseai.shared"
+        namespace = "com.finsight.shared"
     }
 
     targets.withType<org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget>().configureEach {

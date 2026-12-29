@@ -1,6 +1,0 @@
-What's new in 1.3.2:
-
-• The bank SMS setup guide links to a one-minute video walkthrough
-• Arabic now covers the empty states, filters, errors and FAQ
-• Review Card Credit corrects FAB and Nations Trust cards that showed available credit as the amount owed
-• Split and card-statement messages follow the app language

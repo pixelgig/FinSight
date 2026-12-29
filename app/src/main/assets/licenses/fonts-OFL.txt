@@ -1,4 +1,4 @@
-Fonts bundled with PennyWise (core/designsystem/src/main/res/font/), all licensed under the
+Fonts bundled with FinSight (core/designsystem/src/main/res/font/), all licensed under the
 SIL Open Font License, Version 1.1, reproduced below.
 
 Google Sans Flex (google_sans_flex.ttf)
@@ -8,12 +8,12 @@ Google Sans Flex (google_sans_flex.ttf)
   opsz (18-57) and GRAD (0-100) axes, with slnt 0 and wdth 100 pinned,
   to reduce its size.
   "Google", "Google Sans" and "Google Sans Flex" are trademarks of Google LLC.
-  PennyWise is not affiliated with or endorsed by Google.
+  FinSight is not affiliated with or endorsed by Google.
 
 SN Pro (sn_pro_*.ttf)
   Copyright 2024 The SN Pro Project Authors (https://github.com/supernotes/sn-pro)
 
-PennyWise Currency Signs (currency_signs.ttf)
+FinSight Currency Signs (currency_signs.ttf)
   Two glyphs, U+20C1 SAUDI RIYAL SIGN and U+20C3 UAE DIRHAM SIGN, built with fontTools:
   each scaled to 0.70 em tall on the baseline, on a 2048 em with Roboto's line metrics.
   The font as a whole is licensed under the SIL Open Font License 1.1.

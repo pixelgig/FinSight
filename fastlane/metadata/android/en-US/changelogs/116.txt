@@ -1,0 +1,3 @@
+• New FinSight launcher, dashboard, floating dock and settings shortcuts
+• Lower rendering overhead with optional live blur
+• Axis, Kotak and Slice statement import with SMS review suggestions

@@ -1,12 +1,12 @@
 // See README.md for what belongs here and what it may depend on.
 plugins {
-    id("pennywise.kmp.library")
+    id("finsight.kmp.library")
     alias(libs.plugins.dependency.analysis)
 }
 
 kotlin {
     android {
-        namespace = "com.pennywiseai.core.decimal"
+        namespace = "com.finsight.core.decimal"
     }
 
     compilerOptions {
@@ -31,7 +31,7 @@ val goldenRegen = providers.environmentVariable("GOLDEN_REGEN").orElse("")
 val decimalBench = providers.environmentVariable("DECIMAL_BENCH").orElse("")
 tasks.withType<Test>().configureEach {
     inputs.dir(goldenDir).withPathSensitivity(PathSensitivity.RELATIVE).withPropertyName("goldenTables")
-    systemProperty("pennywise.golden.dir", goldenDir)
+    systemProperty("finsight.golden.dir", goldenDir)
     inputs.property("goldenRegen", goldenRegen)
     inputs.property("decimalBench", decimalBench)
 }

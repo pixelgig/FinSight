@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.pennywiseai.baselineprofile"
+    namespace = "com.finsight.baselineprofile"
     compileSdk {
         version = release(37) { minorApiLevel = 1 }
     }

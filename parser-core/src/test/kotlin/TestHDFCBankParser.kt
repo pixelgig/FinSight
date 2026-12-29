@@ -1,9 +1,9 @@
-package com.pennywiseai.parser.core.bank
+package com.finsight.parser.core.bank
 
-import com.pennywiseai.parser.core.test.ExpectedTransaction
-import com.pennywiseai.parser.core.test.ParserTestCase
-import com.pennywiseai.parser.core.test.ParserTestUtils
-import com.pennywiseai.parser.core.test.SimpleTestCase
+import com.finsight.parser.core.test.ExpectedTransaction
+import com.finsight.parser.core.test.ParserTestCase
+import com.finsight.parser.core.test.ParserTestUtils
+import com.finsight.parser.core.test.SimpleTestCase
 import org.junit.jupiter.api.*
 import java.math.BigDecimal
 
@@ -51,7 +51,7 @@ T&C. Ignore if paid""",
                 expected = ExpectedTransaction(
                     amount = BigDecimal("572.25"),
                     currency = "INR",
-                    type = com.pennywiseai.parser.core.TransactionType.CREDIT,
+                    type = com.finsight.parser.core.TransactionType.CREDIT,
                     merchant = "GAME ON"
                 )
             ),
@@ -62,7 +62,7 @@ T&C. Ignore if paid""",
                 expected = ExpectedTransaction(
                     amount = BigDecimal("572.25"),
                     currency = "INR",
-                    type = com.pennywiseai.parser.core.TransactionType.CREDIT,
+                    type = com.finsight.parser.core.TransactionType.CREDIT,
                     merchant = "SAMPLE CAFE HOUSE"
                 )
             ),
@@ -73,7 +73,7 @@ T&C. Ignore if paid""",
                 expected = ExpectedTransaction(
                     amount = BigDecimal("572.25"),
                     currency = "INR",
-                    type = com.pennywiseai.parser.core.TransactionType.CREDIT,
+                    type = com.finsight.parser.core.TransactionType.CREDIT,
                     merchant = "SAMPLE CAFE HOU"
                 )
             ),
@@ -84,7 +84,7 @@ T&C. Ignore if paid""",
                 expected = ExpectedTransaction(
                     amount = BigDecimal("500.00"),
                     currency = "INR",
-                    type = com.pennywiseai.parser.core.TransactionType.EXPENSE,
+                    type = com.finsight.parser.core.TransactionType.EXPENSE,
                     accountLast4 = "1234",
                     reference = "123456789012"
                 )
@@ -97,7 +97,7 @@ T&C. Ignore if paid""",
                 expected = ExpectedTransaction(
                     amount = BigDecimal("15000.00"),
                     currency = "INR",
-                    type = com.pennywiseai.parser.core.TransactionType.EXPENSE,
+                    type = com.finsight.parser.core.TransactionType.EXPENSE,
                     accountLast4 = "1234",
                     merchant = "TEST MERCHANT"
                 )
@@ -111,7 +111,7 @@ T&C. Ignore if paid""",
                 expected = ExpectedTransaction(
                     amount = BigDecimal("450.00"),
                     currency = "INR",
-                    type = com.pennywiseai.parser.core.TransactionType.EXPENSE,
+                    type = com.finsight.parser.core.TransactionType.EXPENSE,
                     accountLast4 = "1234",
                     merchant = "GOSSIP CAFE"
                 )
@@ -123,7 +123,7 @@ T&C. Ignore if paid""",
                 expected = ExpectedTransaction(
                     amount = BigDecimal("500.00"),
                     currency = "INR",
-                    type = com.pennywiseai.parser.core.TransactionType.EXPENSE,
+                    type = com.finsight.parser.core.TransactionType.EXPENSE,
                     accountLast4 = "1234",
                     reference = "123456789012"
                 )
@@ -145,7 +145,7 @@ T&C. Ignore if paid""",
                 expected = ExpectedTransaction(
                     amount = BigDecimal("1.00"),
                     currency = "INR",
-                    type = com.pennywiseai.parser.core.TransactionType.INCOME,
+                    type = com.finsight.parser.core.TransactionType.INCOME,
                     accountLast4 = "9999",
                     merchant = "ACME TECHNOLOGIES",
                     balance = BigDecimal("8.00")
@@ -162,7 +162,7 @@ T&C. Ignore if paid""",
                 expected = ExpectedTransaction(
                     amount = BigDecimal("34274.66"),
                     currency = "INR",
-                    type = com.pennywiseai.parser.core.TransactionType.INCOME,
+                    type = com.finsight.parser.core.TransactionType.INCOME,
                     accountLast4 = "1111",
                     // "To receive your Refund" is not a payee.
                     expectNullMerchant = true
@@ -179,7 +179,7 @@ T&C. Ignore if paid""",
                 expected = ExpectedTransaction(
                     amount = BigDecimal("862.16"),
                     currency = "INR",
-                    type = com.pennywiseai.parser.core.TransactionType.INCOME,
+                    type = com.finsight.parser.core.TransactionType.INCOME,
                     merchant = "AMAZON",
                     accountLast4 = "5555"
                 )
@@ -192,7 +192,7 @@ T&C. Ignore if paid""",
                 expected = ExpectedTransaction(
                     amount = BigDecimal("12345.67"),
                     currency = "INR",
-                    type = com.pennywiseai.parser.core.TransactionType.EXPENSE,
+                    type = com.finsight.parser.core.TransactionType.EXPENSE,
                     accountLast4 = "4321",
                     merchant = "ACMEPAYMENTS"
                 )
@@ -205,7 +205,7 @@ T&C. Ignore if paid""",
                 expected = ExpectedTransaction(
                     amount = BigDecimal("2379.11"),
                     currency = "INR",
-                    type = com.pennywiseai.parser.core.TransactionType.CREDIT,
+                    type = com.finsight.parser.core.TransactionType.CREDIT,
                     merchant = "credpay.redbus",
                     accountLast4 = "0000"
                 )
@@ -218,7 +218,7 @@ T&C. Ignore if paid""",
                 expected = ExpectedTransaction(
                     amount = BigDecimal("2222"),
                     currency = "INR",
-                    type = com.pennywiseai.parser.core.TransactionType.CREDIT,
+                    type = com.finsight.parser.core.TransactionType.CREDIT,
                     merchant = "credpay.redbus",
                     accountLast4 = "0000"
                 )
@@ -230,7 +230,7 @@ T&C. Ignore if paid""",
                 expected = ExpectedTransaction(
                     amount = BigDecimal("2222"),
                     currency = "INR",
-                    type = com.pennywiseai.parser.core.TransactionType.CREDIT,
+                    type = com.finsight.parser.core.TransactionType.CREDIT,
                     merchant = "0000000000",
                     accountLast4 = "0000"
                 )
@@ -269,7 +269,7 @@ T&C. Ignore if paid""",
                     expected = ExpectedTransaction(
                         amount = BigDecimal("2222"),
                         currency = "INR",
-                        type = com.pennywiseai.parser.core.TransactionType.CREDIT,
+                        type = com.finsight.parser.core.TransactionType.CREDIT,
                         merchant = "credpay.redbus"
                     )
                 )
@@ -288,7 +288,7 @@ T&C. Ignore if paid""",
                 expected = ExpectedTransaction(
                     amount = BigDecimal("13460.00"),
                     currency = "INR",
-                    type = com.pennywiseai.parser.core.TransactionType.INCOME,
+                    type = com.finsight.parser.core.TransactionType.INCOME,
                     merchant = "Interest",
                     accountLast4 = "1111",
                     balance = BigDecimal("20580.25")
@@ -301,7 +301,7 @@ T&C. Ignore if paid""",
                 expected = ExpectedTransaction(
                     amount = BigDecimal("10000.00"),
                     currency = "INR",
-                    type = com.pennywiseai.parser.core.TransactionType.INCOME,
+                    type = com.finsight.parser.core.TransactionType.INCOME,
                     merchant = "TEST BROKER",
                     accountLast4 = "1111",
                     balance = BigDecimal("11653.89")

@@ -1,18 +1,18 @@
 @file:Suppress("unused")
 
-package com.pennywiseai.tracker.ui.components
+package com.finsight.tracker.ui.components
 
-import com.pennywiseai.tracker.data.database.entity.TransactionEntity as Row
-import com.pennywiseai.tracker.domain.model.*
-import com.pennywiseai.tracker.utils.formatShort
-import com.pennywiseai.tracker.MainActivity
-import com.pennywiseai.tracker.R
-import com.pennywiseai.tracker.BuildConfig
-import com.pennywiseai.tracker.ui.theme.Spacing
-import com.pennywiseai.parser.core.ParsedTransaction
-import com.pennywiseai.tracker
+import com.finsight.tracker.data.database.entity.TransactionEntity as Row
+import com.finsight.tracker.domain.model.*
+import com.finsight.tracker.utils.formatShort
+import com.finsight.tracker.MainActivity
+import com.finsight.tracker.R
+import com.finsight.tracker.BuildConfig
+import com.finsight.tracker.ui.theme.Spacing
+import com.finsight.parser.core.ParsedTransaction
+import com.finsight.tracker
     .worker.OptimizedSmsReaderWorker
-import com.pennywiseai.tracker.widget.A; import com.pennywiseai.tracker.receiver.B
+import com.finsight.tracker.widget.A; import com.finsight.tracker.receiver.B
 import androidx.compose.runtime.Composable
 
 fun show(row: Row) = Unit

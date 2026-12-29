@@ -1,9 +1,9 @@
-# PennyWise — Agent Guide
+# FinSight — Agent Guide
 
-PennyWise is a privacy-first, AI-powered expense tracker that extracts
+FinSight is a privacy-first, AI-powered expense tracker that extracts
 transactions from bank SMS **entirely on-device**. The primary app is Android
 (Jetpack Compose + Material 3); the repo also contains a Kotlin Multiplatform
-`shared` module, an `iosApp`, and a `pennywise-web` frontend.
+`shared` module, an `iosApp`, and a `finsight-web` frontend.
 
 **This file is a router, not a manual.** Read the linked topic doc when a task
 touches its area. Everything under **Hard Constraints** is non-negotiable.
@@ -88,10 +88,10 @@ replaces `.git/hooks`, so move any existing hooks there first).
   StateFlow (unidirectional data flow) · Hilt DI · Room · WorkManager (background
   SMS scanning) · Google AI Edge LiteRT-LM (Qwen 2.5) for on-device AI.
 - **Modules:** `app` (Android) · `parser-core` (pure-Kotlin bank SMS parsers, no
-  Android deps) · `shared` (KMP) · `iosApp` · `pennywise-web`.
+  Android deps) · `shared` (KMP) · `iosApp` · `finsight-web`.
 - **UI:** Material You dynamic color (Android 12+), full light/dark with semantic
   color roles, 8dp grid, Material 3 type scale. All screens use
-  `PennyWiseScaffold` for consistent system-bar / TopAppBar handling. Always
+  `FinSightScaffold` for consistent system-bar / TopAppBar handling. Always
   check both light and dark themes.
 - **Versioning:** SemVer (MAJOR breaking / MINOR features / PATCH fixes). The
   live version is in `app/build.gradle.kts`.
@@ -134,4 +134,4 @@ generates changelogs + release notes, builds the APKs (standard flavor signed;
 the F-Droid APK stays unsigned for IzzyOnDroid), tags, pushes, and cuts the
 GitHub release. Full flag reference in `docs/RELEASE.md`.
 `--web` needs Docker (OrbStack) running and `bun install` done in
-`pennywise-web/` — a fresh worktree has no `node_modules`.
+`finsight-web/` — a fresh worktree has no `node_modules`.

@@ -18,7 +18,7 @@ val localProperties = Properties().apply {
 }
 
 android {
-    namespace = "com.pennywiseai.tracker"
+    namespace = "com.finsight.tracker"
     compileSdk {
         version = release(37) { minorApiLevel = 1 }
     }
@@ -32,8 +32,8 @@ android {
         applicationId = "app.finsight.local"
         minSdk = 26
         targetSdk = 36
-        versionCode = 115
-        versionName = "2.30.1"
+        versionCode = 116
+        versionName = "0.2.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -106,6 +106,7 @@ android {
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"
+            isDebuggable = false
             versionNameSuffix = "-debug"
             // en-XA / ar-XB pseudo-locales: untranslated (hardcoded) text stands
             // out as plain English, and RTL layout bugs show up without a translation.
@@ -130,7 +131,7 @@ android {
         }
     }
     // Lists every values-<lang>/ folder as a supported locale, so Android 13+
-    // shows PennyWise under System settings → App languages.
+    // shows FinSight under System settings → App languages.
     androidResources {
         generateLocaleConfig = true
     }
@@ -213,7 +214,7 @@ android.sourceSets {
 }
 androidComponents.onVariants { variant ->
     if (variant.buildType in benchmarkBuildTypes) {
-        variant.applicationId.set("com.pennywiseai.tracker.benchmark")
+        variant.applicationId.set("com.finsight.tracker.benchmark")
         variant.sources.manifests.addStaticManifestFile("src/benchmarkSeed/AndroidManifest.xml")
     }
 }
@@ -359,7 +360,7 @@ dependencies {
     androidTestImplementation(libs.androidx.ui.test.junit4)
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
-    debugImplementation(libs.leakcanary.android)
+    
 
     // Coil for image loading
     implementation(libs.coil.compose)

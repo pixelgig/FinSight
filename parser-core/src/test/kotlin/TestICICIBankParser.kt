@@ -1,9 +1,9 @@
-import com.pennywiseai.parser.core.ParsedAvailableCredit
-import com.pennywiseai.parser.core.TransactionType
-import com.pennywiseai.parser.core.bank.ICICIBankParser
-import com.pennywiseai.parser.core.test.ExpectedTransaction
-import com.pennywiseai.parser.core.test.ParserTestCase
-import com.pennywiseai.parser.core.test.ParserTestUtils
+import com.finsight.parser.core.ParsedAvailableCredit
+import com.finsight.parser.core.TransactionType
+import com.finsight.parser.core.bank.ICICIBankParser
+import com.finsight.parser.core.test.ExpectedTransaction
+import com.finsight.parser.core.test.ParserTestCase
+import com.finsight.parser.core.test.ParserTestUtils
 import org.junit.jupiter.api.*
 import java.math.BigDecimal
 

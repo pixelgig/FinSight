@@ -1,0 +1,17 @@
+package com.finsight.tracker.data.statement
+
+object PdfParserFactory {
+
+    private val parsers = listOf(
+        SavingsPdfParser(),
+        GPayPdfParser(),
+        PhonePePdfParser(),
+        PaytmPdfParser(),
+        SlicePdfParser(),
+        IciciBankPdfParser()
+    )
+
+    fun getParser(extractedText: String): PdfStatementParser? {
+        return parsers.firstOrNull { it.canHandle(extractedText) }
+    }
+}

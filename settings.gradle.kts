@@ -1,5 +1,5 @@
 pluginManagement {
-    // Convention plugins (pennywise.android.*, pennywise.kmp.*), see docs/architecture.md.
+    // Convention plugins (finsight.android.*, finsight.kmp.*), see docs/architecture.md.
     includeBuild("build-logic")
     repositories {
         google {
@@ -33,7 +33,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "pennywiseai-tracker"
+rootProject.name = "FinSight"
 include(":app")
 include(":parser-core")
 include(":shared")

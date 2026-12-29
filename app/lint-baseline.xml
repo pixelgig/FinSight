@@ -7,7 +7,7 @@
         errorLine1="        super.onCleared()"
         errorLine2="              ~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/chat/ChatViewModel.kt"
+            file="src/main/java/com/finsight/tracker/presentation/chat/ChatViewModel.kt"
             line="229"
             column="15"/>
     </issue>
@@ -18,7 +18,7 @@
         errorLine1="        super.onCleared()"
         errorLine2="              ~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/home/HomeViewModel.kt"
+            file="src/main/java/com/finsight/tracker/presentation/home/HomeViewModel.kt"
             line="1615"
             column="15"/>
     </issue>
@@ -29,7 +29,7 @@
         errorLine1="                backendPrefs.edit().putBoolean(KEY_GPU_FAILED, true).commit()"
         errorLine2="                                                                     ~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/data/service/LlmServiceImpl.kt"
+            file="src/main/java/com/finsight/tracker/data/service/LlmServiceImpl.kt"
             line="97"
             column="70"/>
     </issue>
@@ -40,7 +40,7 @@
         errorLine1="                    backendPrefs.edit().putBoolean(KEY_GPU_FAILED, false).commit()"
         errorLine2="                                                                          ~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/data/service/LlmServiceImpl.kt"
+            file="src/main/java/com/finsight/tracker/data/service/LlmServiceImpl.kt"
             line="100"
             column="75"/>
     </issue>
@@ -51,7 +51,7 @@
         errorLine1="                if (gpuUnconfirmed) backendPrefs.edit().putBoolean(KEY_GPU_FAILED, true).commit()"
         errorLine2="                                                                                         ~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/data/service/LlmServiceImpl.kt"
+            file="src/main/java/com/finsight/tracker/data/service/LlmServiceImpl.kt"
             line="134"
             column="90"/>
     </issue>
@@ -62,7 +62,7 @@
         errorLine1="                    if (gpuUnconfirmed) backendPrefs.edit().putBoolean(KEY_GPU_FAILED, false).commit()"
         errorLine2="                                                                                              ~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/data/service/LlmServiceImpl.kt"
+            file="src/main/java/com/finsight/tracker/data/service/LlmServiceImpl.kt"
             line="136"
             column="95"/>
     </issue>
@@ -73,7 +73,7 @@
         errorLine1="                if (gpuUnconfirmed &amp;&amp; e.isContextFull()) backendPrefs.edit().putBoolean(KEY_GPU_FAILED, false).commit()"
         errorLine2="                                                                                                               ~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/data/service/LlmServiceImpl.kt"
+            file="src/main/java/com/finsight/tracker/data/service/LlmServiceImpl.kt"
             line="140"
             column="112"/>
     </issue>
@@ -84,7 +84,7 @@
         errorLine1="            .onStart { if (gpuUnconfirmed) backendPrefs.edit().putBoolean(KEY_GPU_FAILED, true).commit() }"
         errorLine2="                                                                                                ~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/data/service/LlmServiceImpl.kt"
+            file="src/main/java/com/finsight/tracker/data/service/LlmServiceImpl.kt"
             line="196"
             column="97"/>
     </issue>
@@ -95,7 +95,7 @@
         errorLine1="                            val formatted = String.format(&quot;%02d:%02d&quot;, timePickerState.hour, timePickerState.minute)"
         errorLine2="                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/rules/RuleConditionEditor.kt"
+            file="src/main/java/com/finsight/tracker/presentation/rules/RuleConditionEditor.kt"
             line="268"
             column="45"/>
     </issue>
@@ -106,7 +106,7 @@
         errorLine1="            number &lt; 10000 -> String.format(&quot;%.1fk&quot;, number / 1000.0)"
         errorLine2="                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/utils/TokenUtils.kt"
+            file="src/main/java/com/finsight/tracker/utils/TokenUtils.kt"
             line="50"
             column="31"/>
     </issue>
@@ -117,7 +117,7 @@
         errorLine1="            else -> String.format(&quot;%.1fM&quot;, number / 1000000.0)"
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/utils/TokenUtils.kt"
+            file="src/main/java/com/finsight/tracker/utils/TokenUtils.kt"
             line="52"
             column="21"/>
     </issue>
@@ -128,7 +128,7 @@
         errorLine1="                        text = String.format(&quot;%02d&quot;, hour),"
         errorLine2="                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/transactions/TransactionDetailEditFields.kt"
+            file="src/main/java/com/finsight/tracker/presentation/transactions/TransactionDetailEditFields.kt"
             line="188"
             column="32"/>
     </issue>
@@ -139,7 +139,7 @@
         errorLine1="                        text = String.format(&quot;%02d&quot;, minute),"
         errorLine2="                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/transactions/TransactionDetailEditFields.kt"
+            file="src/main/java/com/finsight/tracker/presentation/transactions/TransactionDetailEditFields.kt"
             line="208"
             column="32"/>
     </issue>
@@ -150,7 +150,7 @@
         errorLine1="                                text = String.format(&quot;%02d&quot;, hour),"
         errorLine2="                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/add/TransactionTabContent.kt"
+            file="src/main/java/com/finsight/tracker/presentation/add/TransactionTabContent.kt"
             line="413"
             column="40"/>
     </issue>
@@ -161,7 +161,7 @@
         errorLine1="                                text = String.format(&quot;%02d&quot;, minute),"
         errorLine2="                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/add/TransactionTabContent.kt"
+            file="src/main/java/com/finsight/tracker/presentation/add/TransactionTabContent.kt"
             line="433"
             column="40"/>
     </issue>
@@ -172,7 +172,7 @@
         errorLine1="            view.performHapticFeedback(HapticFeedbackConstants.CONFIRM)"
         errorLine2="                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/home/HomeScreen.kt"
+            file="src/main/java/com/finsight/tracker/presentation/home/HomeScreen.kt"
             line="148"
             column="40"/>
     </issue>
@@ -183,7 +183,7 @@
         errorLine1="                    dailySummaryPermissionLauncher.launch(android.Manifest.permission.POST_NOTIFICATIONS)"
         errorLine2="                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/settings/SettingsPersonalizationPages.kt"
+            file="src/main/java/com/finsight/tracker/presentation/settings/SettingsPersonalizationPages.kt"
             line="211"
             column="59"/>
     </issue>
@@ -194,7 +194,7 @@
         errorLine1="                    weeklySummaryPermissionLauncher.launch(android.Manifest.permission.POST_NOTIFICATIONS)"
         errorLine2="                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/settings/SettingsPersonalizationPages.kt"
+            file="src/main/java/com/finsight/tracker/presentation/settings/SettingsPersonalizationPages.kt"
             line="227"
             column="60"/>
     </issue>
@@ -205,7 +205,7 @@
         errorLine1="                    budgetAlertsPermissionLauncher.launch(android.Manifest.permission.POST_NOTIFICATIONS)"
         errorLine2="                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/settings/SettingsPersonalizationPages.kt"
+            file="src/main/java/com/finsight/tracker/presentation/settings/SettingsPersonalizationPages.kt"
             line="243"
             column="59"/>
     </issue>
@@ -216,7 +216,7 @@
         errorLine1="                        consciencePermissionLauncher.launch(android.Manifest.permission.POST_NOTIFICATIONS)"
         errorLine2="                                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/settings/SettingsPersonalizationPages.kt"
+            file="src/main/java/com/finsight/tracker/presentation/settings/SettingsPersonalizationPages.kt"
             line="260"
             column="61"/>
     </issue>
@@ -227,7 +227,7 @@
         errorLine1="            view.performHapticFeedback(HapticFeedbackConstants.CONFIRM)"
         errorLine2="                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/transactions/TransactionListComponents.kt"
+            file="src/main/java/com/finsight/tracker/presentation/transactions/TransactionListComponents.kt"
             line="45"
             column="40"/>
     </issue>
@@ -238,7 +238,7 @@
         errorLine1="                view.performHapticFeedback(HapticFeedbackConstants.CONFIRM)"
         errorLine2="                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/transactions/TransactionsScreen.kt"
+            file="src/main/java/com/finsight/tracker/presentation/transactions/TransactionsScreen.kt"
             line="470"
             column="44"/>
     </issue>
@@ -249,7 +249,7 @@
         errorLine1="                view.performHapticFeedback(HapticFeedbackConstants.CONFIRM)"
         errorLine2="                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/transactions/TransactionsScreen.kt"
+            file="src/main/java/com/finsight/tracker/presentation/transactions/TransactionsScreen.kt"
             line="487"
             column="44"/>
     </issue>
@@ -260,7 +260,7 @@
         errorLine1="                view.performHapticFeedback(HapticFeedbackConstants.CONFIRM)"
         errorLine2="                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/transactions/TransactionsScreen.kt"
+            file="src/main/java/com/finsight/tracker/presentation/transactions/TransactionsScreen.kt"
             line="494"
             column="44"/>
     </issue>
@@ -271,7 +271,7 @@
         errorLine1="                view.performHapticFeedback(HapticFeedbackConstants.CONFIRM)"
         errorLine2="                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/transactions/TransactionsScreen.kt"
+            file="src/main/java/com/finsight/tracker/presentation/transactions/TransactionsScreen.kt"
             line="501"
             column="44"/>
     </issue>
@@ -315,7 +315,7 @@
         errorLine1="            startActivityAndCollapse(intent)"
         errorLine2="                                     ~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/aiaccess/AiSessionTileService.kt"
+            file="src/main/java/com/finsight/tracker/aiaccess/AiSessionTileService.kt"
             line="47"
             column="38"/>
     </issue>
@@ -326,7 +326,7 @@
         errorLine1="                startActivityAndCollapse(intent)"
         errorLine2="                                         ~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/tile/QuickAddTileService.kt"
+            file="src/main/java/com/finsight/tracker/tile/QuickAddTileService.kt"
             line="41"
             column="42"/>
     </issue>
@@ -744,7 +744,7 @@
         errorLine1="    return createConfigurationContext(Configuration(resources.configuration).apply { setLocales(fixed) })"
         errorLine2="                                                                                     ~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/utils/LatinDigits.kt"
+            file="src/main/java/com/finsight/tracker/utils/LatinDigits.kt"
             line="25"
             column="86"/>
     </issue>
@@ -777,7 +777,7 @@
         errorLine1="                val weekdayName = weekday.getDisplayName(java.time.format.TextStyle.FULL, java.util.Locale.getDefault())"
         errorLine2="                                                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/ui/components/cards/BudgetCard.kt"
+            file="src/main/java/com/finsight/tracker/ui/components/cards/BudgetCard.kt"
             line="263"
             column="91"/>
     </issue>
@@ -788,7 +788,7 @@
         errorLine1="                                    java.util.Locale.getDefault()"
         errorLine2="                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/ui/components/cards/HeatmapWidget.kt"
+            file="src/main/java/com/finsight/tracker/ui/components/cards/HeatmapWidget.kt"
             line="94"
             column="37"/>
     </issue>
@@ -799,7 +799,7 @@
         errorLine1="    if (review.range.kind != ReviewKind.YEAR) return periodLabel(review.range).uppercase(Locale.getDefault())"
         errorLine2="                                                                                         ~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/review/PeriodReviewScreen.kt"
+            file="src/main/java/com/finsight/tracker/presentation/review/PeriodReviewScreen.kt"
             line="466"
             column="90"/>
     </issue>
@@ -810,7 +810,7 @@
         errorLine1="        .uppercase(Locale.getDefault())"
         errorLine2="                   ~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/review/PeriodReviewScreen.kt"
+            file="src/main/java/com/finsight/tracker/presentation/review/PeriodReviewScreen.kt"
             line="471"
             column="20"/>
     </issue>
@@ -832,7 +832,7 @@
         errorLine1="                                contentDescription = context.getString(R.string.home_fab_sync)"
         errorLine2="                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/home/HomeActions.kt"
+            file="src/main/java/com/finsight/tracker/presentation/home/HomeActions.kt"
             line="241"
             column="54"/>
     </issue>
@@ -843,7 +843,7 @@
         errorLine1="                message = context.getString(R.string.manage_accounts_ignored_snackbar, label),"
         errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/accounts/ManageAccountsScreen.kt"
+            file="src/main/java/com/finsight/tracker/presentation/accounts/ManageAccountsScreen.kt"
             line="97"
             column="27"/>
     </issue>
@@ -854,7 +854,7 @@
         errorLine1="        val text = context.getString(R.string.split_request_text, amount, id, transaction.merchantName) + &quot;\n&quot; + uri"
         errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/split/SplitBill.kt"
+            file="src/main/java/com/finsight/tracker/presentation/split/SplitBill.kt"
             line="127"
             column="20"/>
     </issue>
@@ -865,7 +865,7 @@
         errorLine1="        val title = context.getString(R.string.split_request, amount)"
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/split/SplitBill.kt"
+            file="src/main/java/com/finsight/tracker/presentation/split/SplitBill.kt"
             line="128"
             column="21"/>
     </issue>
@@ -876,7 +876,7 @@
         errorLine1="                message = context.getString(R.string.subscriptions_snackbar_hidden, subscription.merchantName),"
         errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/subscriptions/SubscriptionsScreen.kt"
+            file="src/main/java/com/finsight/tracker/presentation/subscriptions/SubscriptionsScreen.kt"
             line="114"
             column="27"/>
     </issue>
@@ -887,7 +887,7 @@
         errorLine1="                message = context.getString(R.string.subscriptions_suggestion_dismissed, suggestion.merchantName),"
         errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/subscriptions/SubscriptionsScreen.kt"
+            file="src/main/java/com/finsight/tracker/presentation/subscriptions/SubscriptionsScreen.kt"
             line="145"
             column="27"/>
     </issue>
@@ -898,7 +898,7 @@
         errorLine1="                message = context.getString(R.string.subscriptions_snackbar_ended, subscription.merchantName),"
         errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/subscriptions/SubscriptionsScreen.kt"
+            file="src/main/java/com/finsight/tracker/presentation/subscriptions/SubscriptionsScreen.kt"
             line="164"
             column="27"/>
     </issue>
@@ -909,7 +909,7 @@
         errorLine1="        viewModel.notices.collect { snackbarHostState.showSnackbar(context.getString(it)) }"
         errorLine2="                                                                   ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/unrecognized/UnrecognizedSmsScreen.kt"
+            file="src/main/java/com/finsight/tracker/presentation/unrecognized/UnrecognizedSmsScreen.kt"
             line="72"
             column="68"/>
     </issue>
@@ -920,7 +920,7 @@
         errorLine1="    val resources = LocalContext.current.resources"
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/ui/components/cards/TransactionItem.kt"
+            file="src/main/java/com/finsight/tracker/ui/components/cards/TransactionItem.kt"
             line="89"
             column="21"/>
     </issue>
@@ -931,7 +931,7 @@
         errorLine1="fun SharedTransitionScope.sharedElementIcon("
         errorLine2="                          ~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/ui/SharedTransitionUtils.kt"
+            file="src/main/java/com/finsight/tracker/ui/SharedTransitionUtils.kt"
             line="11"
             column="27"/>
     </issue>
@@ -942,7 +942,7 @@
         errorLine1="    modifier: Modifier = Modifier,"
         errorLine2="    ~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/ui/components/cards/AccountCarousel.kt"
+            file="src/main/java/com/finsight/tracker/ui/components/cards/AccountCarousel.kt"
             line="52"
             column="5"/>
     </issue>
@@ -953,7 +953,7 @@
         errorLine1="    modifier: Modifier = Modifier"
         errorLine2="    ~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/analytics/AnalyticsSummaryCard.kt"
+            file="src/main/java/com/finsight/tracker/presentation/analytics/AnalyticsSummaryCard.kt"
             line="44"
             column="5"/>
     </issue>
@@ -964,7 +964,7 @@
         errorLine1="    modifier: Modifier = Modifier"
         errorLine2="    ~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/applock/AppLockScreen.kt"
+            file="src/main/java/com/finsight/tracker/presentation/applock/AppLockScreen.kt"
             line="30"
             column="5"/>
     </issue>
@@ -975,7 +975,7 @@
         errorLine1="    modifier: Modifier = Modifier,"
         errorLine2="    ~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/ui/components/cards/BalanceCard.kt"
+            file="src/main/java/com/finsight/tracker/ui/components/cards/BalanceCard.kt"
             line="104"
             column="5"/>
     </issue>
@@ -986,7 +986,7 @@
         errorLine1="    modifier: Modifier = Modifier,"
         errorLine2="    ~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/ui/components/BrandIcon.kt"
+            file="src/main/java/com/finsight/tracker/ui/components/BrandIcon.kt"
             line="41"
             column="5"/>
     </issue>
@@ -997,7 +997,7 @@
         errorLine1="    modifier: Modifier = Modifier"
         errorLine2="    ~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/ui/components/cards/BudgetCard.kt"
+            file="src/main/java/com/finsight/tracker/ui/components/cards/BudgetCard.kt"
             line="64"
             column="5"/>
     </issue>
@@ -1008,7 +1008,7 @@
         errorLine1="    modifier: Modifier = Modifier"
         errorLine2="    ~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/ui/components/cards/BudgetCarousel.kt"
+            file="src/main/java/com/finsight/tracker/ui/components/cards/BudgetCarousel.kt"
             line="42"
             column="5"/>
     </issue>
@@ -1019,7 +1019,7 @@
         errorLine1="    modifier: Modifier = Modifier"
         errorLine2="    ~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/budgetgroups/BudgetGroupsScreen.kt"
+            file="src/main/java/com/finsight/tracker/presentation/budgetgroups/BudgetGroupsScreen.kt"
             line="427"
             column="5"/>
     </issue>
@@ -1030,7 +1030,7 @@
         errorLine1="    modifier: Modifier = Modifier,"
         errorLine2="    ~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/ui/components/CollapsibleFilterRow.kt"
+            file="src/main/java/com/finsight/tracker/ui/components/CollapsibleFilterRow.kt"
             line="31"
             column="5"/>
     </issue>
@@ -1041,7 +1041,7 @@
         errorLine1="    modifier: Modifier = Modifier"
         errorLine2="    ~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/ui/components/CustomDateRangePicker.kt"
+            file="src/main/java/com/finsight/tracker/ui/components/CustomDateRangePicker.kt"
             line="19"
             column="5"/>
     </issue>
@@ -1052,7 +1052,7 @@
         errorLine1="    modifier: Modifier = Modifier,"
         errorLine2="    ~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/ui/components/ErrorState.kt"
+            file="src/main/java/com/finsight/tracker/ui/components/ErrorState.kt"
             line="24"
             column="5"/>
     </issue>
@@ -1063,7 +1063,7 @@
         errorLine1="    modifier: Modifier = Modifier,"
         errorLine2="    ~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/ui/components/ExpandableList.kt"
+            file="src/main/java/com/finsight/tracker/ui/components/ExpandableList.kt"
             line="24"
             column="5"/>
     </issue>
@@ -1074,7 +1074,7 @@
         errorLine1="    modifier: Modifier = Modifier"
         errorLine2="    ~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/ui/components/cards/GroupCard.kt"
+            file="src/main/java/com/finsight/tracker/ui/components/cards/GroupCard.kt"
             line="40"
             column="5"/>
     </issue>
@@ -1085,7 +1085,7 @@
         errorLine1="    modifier: Modifier = Modifier"
         errorLine2="    ~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/loans/LoansScreen.kt"
+            file="src/main/java/com/finsight/tracker/presentation/loans/LoansScreen.kt"
             line="319"
             column="5"/>
     </issue>
@@ -1096,7 +1096,7 @@
         errorLine1="    modifier: Modifier = Modifier"
         errorLine2="    ~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/home/SmsParsingProgressDialog.kt"
+            file="src/main/java/com/finsight/tracker/presentation/home/SmsParsingProgressDialog.kt"
             line="39"
             column="5"/>
     </issue>
@@ -1107,7 +1107,7 @@
         errorLine1="    modifier: Modifier = Modifier"
         errorLine2="    ~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/transactions/TransactionFilterHeader.kt"
+            file="src/main/java/com/finsight/tracker/presentation/transactions/TransactionFilterHeader.kt"
             line="421"
             column="5"/>
     </issue>
@@ -1118,7 +1118,7 @@
         errorLine1="    modifier: Modifier = Modifier,"
         errorLine2="    ~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/ui/components/cards/TransactionItem.kt"
+            file="src/main/java/com/finsight/tracker/ui/components/cards/TransactionItem.kt"
             line="51"
             column="5"/>
     </issue>
@@ -1129,7 +1129,7 @@
         errorLine1="    modifier: Modifier = Modifier"
         errorLine2="    ~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/transactions/TransactionTotalsCard.kt"
+            file="src/main/java/com/finsight/tracker/presentation/transactions/TransactionTotalsCard.kt"
             line="50"
             column="5"/>
     </issue>
@@ -1140,7 +1140,7 @@
         errorLine1="        mutableStateOf(existingRule?.conditions?.toMutableList() ?: mutableListOf("
         errorLine2="        ~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/rules/CreateRuleScreen.kt"
+            file="src/main/java/com/finsight/tracker/presentation/rules/CreateRuleScreen.kt"
             line="80"
             column="9"/>
     </issue>
@@ -1151,7 +1151,7 @@
         errorLine1="    var lastHiddenTabs by rememberSaveable { mutableStateOf&lt;ArrayList&lt;String>?>(null) }"
         errorLine2="                                             ~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/navigation/MainScreen.kt"
+            file="src/main/java/com/finsight/tracker/navigation/MainScreen.kt"
             line="277"
             column="46"/>
     </issue>
@@ -1162,7 +1162,7 @@
         errorLine1="        Trace.beginSection(&quot;SmsWorker.doWork&quot;)"
         errorLine2="              ~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/worker/OptimizedSmsReaderWorker.kt"
+            file="src/main/java/com/finsight/tracker/worker/OptimizedSmsReaderWorker.kt"
             line="158"
             column="15"/>
     </issue>
@@ -1173,7 +1173,7 @@
         errorLine1="                Trace.beginSection(&quot;clearDatabase&quot;)"
         errorLine2="                      ~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/worker/OptimizedSmsReaderWorker.kt"
+            file="src/main/java/com/finsight/tracker/worker/OptimizedSmsReaderWorker.kt"
             line="172"
             column="23"/>
     </issue>
@@ -1184,7 +1184,7 @@
         errorLine1="            Trace.beginSection(&quot;preloadCaches&quot;)"
         errorLine2="                  ~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/worker/OptimizedSmsReaderWorker.kt"
+            file="src/main/java/com/finsight/tracker/worker/OptimizedSmsReaderWorker.kt"
             line="205"
             column="19"/>
     </issue>
@@ -5020,7 +5020,7 @@
     <issue
         id="MissingTranslation"
         message="&quot;ai_session_tile&quot; is not translated in &quot;cs&quot; (Czech), &quot;ar&quot; (Arabic), &quot;de&quot; (German), &quot;hi&quot; (Hindi), &quot;be&quot; (Belarusian), &quot;ru&quot; (Russian), &quot;pt&quot; (Portuguese), &quot;sw&quot; (Swahili), &quot;th&quot; (Thai), &quot;ne&quot; (Nepali), &quot;fr&quot; (French), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;ai_session_tile&quot;>PennyWise AI&lt;/string>"
+        errorLine1="    &lt;string name=&quot;ai_session_tile&quot;>FinSight AI&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
@@ -5405,7 +5405,7 @@
     <issue
         id="MissingTranslation"
         message="&quot;background_access_all_set&quot; is not translated in &quot;cs&quot; (Czech), &quot;de&quot; (German), &quot;hi&quot; (Hindi), &quot;be&quot; (Belarusian), &quot;ru&quot; (Russian), &quot;pt&quot; (Portuguese), &quot;sw&quot; (Swahili), &quot;th&quot; (Thai), &quot;ne&quot; (Nepali), &quot;fr&quot; (French), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;background_access_all_set&quot;>All set. PennyWise can keep tracking your bank messages in the background.&lt;/string>"
+        errorLine1="    &lt;string name=&quot;background_access_all_set&quot;>All set. FinSight can keep tracking your bank messages in the background.&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings_background_access.xml"
@@ -5515,7 +5515,7 @@
     <issue
         id="MissingTranslation"
         message="&quot;background_access_battery_why&quot; is not translated in &quot;cs&quot; (Czech), &quot;de&quot; (German), &quot;hi&quot; (Hindi), &quot;be&quot; (Belarusian), &quot;ru&quot; (Russian), &quot;pt&quot; (Portuguese), &quot;sw&quot; (Swahili), &quot;th&quot; (Thai), &quot;ne&quot; (Nepali), &quot;fr&quot; (French), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;background_access_battery_why&quot;>Stops Android from putting PennyWise to sleep, so your bank transactions arrive on time. Find PennyWise in the list and choose Don\&apos;t optimize.&lt;/string>"
+        errorLine1="    &lt;string name=&quot;background_access_battery_why&quot;>Stops Android from putting FinSight to sleep, so your bank transactions arrive on time. Find FinSight in the list and choose Don\&apos;t optimize.&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings_background_access.xml"
@@ -5537,7 +5537,7 @@
     <issue
         id="MissingTranslation"
         message="&quot;background_access_activity_why&quot; is not translated in &quot;cs&quot; (Czech), &quot;de&quot; (German), &quot;hi&quot; (Hindi), &quot;be&quot; (Belarusian), &quot;ru&quot; (Russian), &quot;pt&quot; (Portuguese), &quot;sw&quot; (Swahili), &quot;th&quot; (Thai), &quot;ne&quot; (Nepali), &quot;fr&quot; (French), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;background_access_activity_why&quot;>PennyWise is set to Restricted. Open its battery settings and choose Unrestricted.&lt;/string>"
+        errorLine1="    &lt;string name=&quot;background_access_activity_why&quot;>FinSight is set to Restricted. Open its battery settings and choose Unrestricted.&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings_background_access.xml"
@@ -5559,7 +5559,7 @@
     <issue
         id="MissingTranslation"
         message="&quot;background_access_keep_why&quot; is not translated in &quot;cs&quot; (Czech), &quot;de&quot; (German), &quot;hi&quot; (Hindi), &quot;be&quot; (Belarusian), &quot;ru&quot; (Russian), &quot;pt&quot; (Portuguese), &quot;sw&quot; (Swahili), &quot;th&quot; (Thai), &quot;ne&quot; (Nepali), &quot;fr&quot; (French), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;background_access_keep_why&quot;>Turn off \&quot;Pause app activity if unused\&quot; or \&quot;Remove permissions if app is unused\&quot;. Otherwise Android takes back PennyWise\&apos;s SMS access after a few months.&lt;/string>"
+        errorLine1="    &lt;string name=&quot;background_access_keep_why&quot;>Turn off \&quot;Pause app activity if unused\&quot; or \&quot;Remove permissions if app is unused\&quot;. Otherwise Android takes back FinSight\&apos;s SMS access after a few months.&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings_background_access.xml"
@@ -5592,7 +5592,7 @@
     <issue
         id="MissingTranslation"
         message="&quot;background_access_oem_howto_samsung&quot; is not translated in &quot;cs&quot; (Czech), &quot;de&quot; (German), &quot;hi&quot; (Hindi), &quot;be&quot; (Belarusian), &quot;ru&quot; (Russian), &quot;pt&quot; (Portuguese), &quot;sw&quot; (Swahili), &quot;th&quot; (Thai), &quot;ne&quot; (Nepali), &quot;fr&quot; (French), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;background_access_oem_howto_samsung&quot;>Prefer not to allow the battery step? Samsung can put PennyWise to sleep, so open this list, tap Add apps and pick PennyWise.&lt;/string>"
+        errorLine1="    &lt;string name=&quot;background_access_oem_howto_samsung&quot;>Prefer not to allow the battery step? Samsung can put FinSight to sleep, so open this list, tap Add apps and pick FinSight.&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings_background_access.xml"
@@ -5603,7 +5603,7 @@
     <issue
         id="MissingTranslation"
         message="&quot;background_access_oem_howto_xiaomi&quot; is not translated in &quot;cs&quot; (Czech), &quot;de&quot; (German), &quot;hi&quot; (Hindi), &quot;be&quot; (Belarusian), &quot;ru&quot; (Russian), &quot;pt&quot; (Portuguese), &quot;sw&quot; (Swahili), &quot;th&quot; (Thai), &quot;ne&quot; (Nepali), &quot;fr&quot; (French), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;background_access_oem_howto_xiaomi&quot;>Turn on Autostart for PennyWise. Path: Settings → Apps → Permissions → Background autostart.&lt;/string>"
+        errorLine1="    &lt;string name=&quot;background_access_oem_howto_xiaomi&quot;>Turn on Autostart for FinSight. Path: Settings → Apps → Permissions → Background autostart.&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings_background_access.xml"
@@ -5614,7 +5614,7 @@
     <issue
         id="MissingTranslation"
         message="&quot;background_access_oem_howto_huawei&quot; is not translated in &quot;cs&quot; (Czech), &quot;de&quot; (German), &quot;hi&quot; (Hindi), &quot;be&quot; (Belarusian), &quot;ru&quot; (Russian), &quot;pt&quot; (Portuguese), &quot;sw&quot; (Swahili), &quot;th&quot; (Thai), &quot;ne&quot; (Nepali), &quot;fr&quot; (French), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;background_access_oem_howto_huawei&quot;>For PennyWise, turn off Manage automatically, then turn on Auto-launch, Secondary launch and Run in background. Path: Settings → Battery → App launch.&lt;/string>"
+        errorLine1="    &lt;string name=&quot;background_access_oem_howto_huawei&quot;>For FinSight, turn off Manage automatically, then turn on Auto-launch, Secondary launch and Run in background. Path: Settings → Battery → App launch.&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings_background_access.xml"
@@ -5625,7 +5625,7 @@
     <issue
         id="MissingTranslation"
         message="&quot;background_access_oem_howto_coloros&quot; is not translated in &quot;cs&quot; (Czech), &quot;de&quot; (German), &quot;hi&quot; (Hindi), &quot;be&quot; (Belarusian), &quot;ru&quot; (Russian), &quot;pt&quot; (Portuguese), &quot;sw&quot; (Swahili), &quot;th&quot; (Thai), &quot;ne&quot; (Nepali), &quot;fr&quot; (French), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;background_access_oem_howto_coloros&quot;>Turn on Allow auto launch and Allow background activity for PennyWise. Not on the screen that opens? Look in App info → Battery usage.&lt;/string>"
+        errorLine1="    &lt;string name=&quot;background_access_oem_howto_coloros&quot;>Turn on Allow auto launch and Allow background activity for FinSight. Not on the screen that opens? Look in App info → Battery usage.&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings_background_access.xml"
@@ -5636,7 +5636,7 @@
     <issue
         id="MissingTranslation"
         message="&quot;background_access_oem_howto_vivo&quot; is not translated in &quot;cs&quot; (Czech), &quot;de&quot; (German), &quot;hi&quot; (Hindi), &quot;be&quot; (Belarusian), &quot;ru&quot; (Russian), &quot;pt&quot; (Portuguese), &quot;sw&quot; (Swahili), &quot;th&quot; (Thai), &quot;ne&quot; (Nepali), &quot;fr&quot; (French), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;background_access_oem_howto_vivo&quot;>Turn on Autostart for PennyWise, then allow it in Settings → Battery → Background power consumption management.&lt;/string>"
+        errorLine1="    &lt;string name=&quot;background_access_oem_howto_vivo&quot;>Turn on Autostart for FinSight, then allow it in Settings → Battery → Background power consumption management.&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings_background_access.xml"
@@ -5647,7 +5647,7 @@
     <issue
         id="MissingTranslation"
         message="&quot;background_access_oem_howto_transsion&quot; is not translated in &quot;cs&quot; (Czech), &quot;de&quot; (German), &quot;hi&quot; (Hindi), &quot;be&quot; (Belarusian), &quot;ru&quot; (Russian), &quot;pt&quot; (Portuguese), &quot;sw&quot; (Swahili), &quot;th&quot; (Thai), &quot;ne&quot; (Nepali), &quot;fr&quot; (French), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;background_access_oem_howto_transsion&quot;>Allow PennyWise under Auto-start in the Phone Master app.&lt;/string>"
+        errorLine1="    &lt;string name=&quot;background_access_oem_howto_transsion&quot;>Allow FinSight under Auto-start in the Phone Master app.&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings_background_access.xml"
@@ -5658,7 +5658,7 @@
     <issue
         id="MissingTranslation"
         message="&quot;background_access_oem_howto_asus&quot; is not translated in &quot;cs&quot; (Czech), &quot;de&quot; (German), &quot;hi&quot; (Hindi), &quot;be&quot; (Belarusian), &quot;ru&quot; (Russian), &quot;pt&quot; (Portuguese), &quot;sw&quot; (Swahili), &quot;th&quot; (Thai), &quot;ne&quot; (Nepali), &quot;fr&quot; (French), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;background_access_oem_howto_asus&quot;>Allow PennyWise under Auto-start Manager in the Mobile Manager app.&lt;/string>"
+        errorLine1="    &lt;string name=&quot;background_access_oem_howto_asus&quot;>Allow FinSight under Auto-start Manager in the Mobile Manager app.&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings_background_access.xml"
@@ -5669,7 +5669,7 @@
     <issue
         id="MissingTranslation"
         message="&quot;background_access_oem_howto_other&quot; is not translated in &quot;cs&quot; (Czech), &quot;de&quot; (German), &quot;hi&quot; (Hindi), &quot;be&quot; (Belarusian), &quot;ru&quot; (Russian), &quot;pt&quot; (Portuguese), &quot;sw&quot; (Swahili), &quot;th&quot; (Thai), &quot;ne&quot; (Nepali), &quot;fr&quot; (French), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;background_access_oem_howto_other&quot;>Some phones have their own background controls. In App info, turn on anything like Auto launch or Run in background for PennyWise.&lt;/string>"
+        errorLine1="    &lt;string name=&quot;background_access_oem_howto_other&quot;>Some phones have their own background controls. In App info, turn on anything like Auto launch or Run in background for FinSight.&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings_background_access.xml"
@@ -5790,7 +5790,7 @@
     <issue
         id="MissingTranslation"
         message="&quot;conscience_needs_permission&quot; is not translated in &quot;cs&quot; (Czech), &quot;de&quot; (German), &quot;hi&quot; (Hindi), &quot;be&quot; (Belarusian), &quot;ru&quot; (Russian), &quot;pt&quot; (Portuguese), &quot;sw&quot; (Swahili), &quot;th&quot; (Thai), &quot;ne&quot; (Nepali), &quot;fr&quot; (French), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;conscience_needs_permission&quot;>Allow notifications for PennyWise so your conscience can speak up.&lt;/string>"
+        errorLine1="    &lt;string name=&quot;conscience_needs_permission&quot;>Allow notifications for FinSight so your conscience can speak up.&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings_conscience.xml"
@@ -6835,7 +6835,7 @@
     <issue
         id="MissingTranslation"
         message="&quot;settings_weekly_summary_needs_permission&quot; is not translated in &quot;cs&quot; (Czech), &quot;de&quot; (German), &quot;hi&quot; (Hindi), &quot;be&quot; (Belarusian), &quot;ru&quot; (Russian), &quot;pt&quot; (Portuguese), &quot;sw&quot; (Swahili), &quot;th&quot; (Thai), &quot;ne&quot; (Nepali), &quot;fr&quot; (French), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;settings_weekly_summary_needs_permission&quot;>Allow notifications for PennyWise to get the weekly recap.&lt;/string>"
+        errorLine1="    &lt;string name=&quot;settings_weekly_summary_needs_permission&quot;>Allow notifications for FinSight to get the weekly recap.&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings_reviews.xml"
@@ -6901,7 +6901,7 @@
     <issue
         id="MissingTranslation"
         message="&quot;sms_access_card_body&quot; is not translated in &quot;cs&quot; (Czech), &quot;ar&quot; (Arabic), &quot;de&quot; (German), &quot;hi&quot; (Hindi), &quot;be&quot; (Belarusian), &quot;ru&quot; (Russian), &quot;pt&quot; (Portuguese), &quot;sw&quot; (Swahili), &quot;th&quot; (Thai), &quot;ne&quot; (Nepali), &quot;fr&quot; (French), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;sms_access_card_body&quot;>PennyWise finds your spending in bank SMS. Without access, bank SMS aren\&apos;t tracked.&lt;/string>"
+        errorLine1="    &lt;string name=&quot;sms_access_card_body&quot;>FinSight finds your spending in bank SMS. Without access, bank SMS aren\&apos;t tracked.&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings_rules.xml"
@@ -6978,7 +6978,7 @@
     <issue
         id="MissingTranslation"
         message="&quot;upgrade_title&quot; is not translated in &quot;hi&quot; (Hindi), &quot;be&quot; (Belarusian), &quot;sw&quot; (Swahili), &quot;th&quot; (Thai), &quot;ne&quot; (Nepali), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;upgrade_title&quot;>PennyWise Pro&lt;/string>"
+        errorLine1="    &lt;string name=&quot;upgrade_title&quot;>FinSight Pro&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings_rules.xml"
@@ -6989,7 +6989,7 @@
     <issue
         id="MissingTranslation"
         message="&quot;onboarding_logo_cd&quot; is not translated in &quot;hi&quot; (Hindi), &quot;be&quot; (Belarusian), &quot;sw&quot; (Swahili), &quot;th&quot; (Thai), &quot;ne&quot; (Nepali), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;onboarding_logo_cd&quot;>PennyWise&lt;/string>"
+        errorLine1="    &lt;string name=&quot;onboarding_logo_cd&quot;>FinSight&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings_rules.xml"
@@ -7033,7 +7033,7 @@
     <issue
         id="MissingTranslation"
         message="&quot;onboarding_notifications_reason&quot; is not translated in &quot;cs&quot; (Czech), &quot;ar&quot; (Arabic), &quot;de&quot; (German), &quot;hi&quot; (Hindi), &quot;be&quot; (Belarusian), &quot;ru&quot; (Russian), &quot;pt&quot; (Portuguese), &quot;sw&quot; (Swahili), &quot;th&quot; (Thai), &quot;ne&quot; (Nepali), &quot;fr&quot; (French), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;onboarding_notifications_reason&quot;>Next, allow notifications so PennyWise can tell you the moment a new spend is tracked.&lt;/string>"
+        errorLine1="    &lt;string name=&quot;onboarding_notifications_reason&quot;>Next, allow notifications so FinSight can tell you the moment a new spend is tracked.&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings_rules.xml"
@@ -7649,7 +7649,7 @@
     <issue
         id="MissingTranslation"
         message="&quot;chat_welcome&quot; is not translated in &quot;cs&quot; (Czech), &quot;ar&quot; (Arabic), &quot;de&quot; (German), &quot;hi&quot; (Hindi), &quot;be&quot; (Belarusian), &quot;ru&quot; (Russian), &quot;pt&quot; (Portuguese), &quot;sw&quot; (Swahili), &quot;th&quot; (Thai), &quot;ne&quot; (Nepali), &quot;fr&quot; (French), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;chat_welcome&quot;>Hi! I\&apos;m PennyWise AI.\n\nTell me what you spent and I\&apos;ll add it after you confirm — e.g. \&quot;coffee 120 at Starbucks\&quot; or \&quot;got 50000 salary\&quot;. Ask \&quot;how much on groceries this month?\&quot; for a total.\n\nThis month so far: %1$d transactions, %2$s spent.\nNothing is saved without your tap.&lt;/string>"
+        errorLine1="    &lt;string name=&quot;chat_welcome&quot;>Hi! I\&apos;m FinSight AI.\n\nTell me what you spent and I\&apos;ll add it after you confirm — e.g. \&quot;coffee 120 at Starbucks\&quot; or \&quot;got 50000 salary\&quot;. Ask \&quot;how much on groceries this month?\&quot; for a total.\n\nThis month so far: %1$d transactions, %2$s spent.\nNothing is saved without your tap.&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings_rules.xml"
@@ -7715,7 +7715,7 @@
     <issue
         id="MissingTranslation"
         message="&quot;settings_pro_title_active&quot; is not translated in &quot;hi&quot; (Hindi), &quot;be&quot; (Belarusian), &quot;sw&quot; (Swahili), &quot;th&quot; (Thai), &quot;ne&quot; (Nepali), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;settings_pro_title_active&quot;>PennyWise Pro&lt;/string>"
+        errorLine1="    &lt;string name=&quot;settings_pro_title_active&quot;>FinSight Pro&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings_settings.xml"
@@ -7880,7 +7880,7 @@
     <issue
         id="MissingTranslation"
         message="&quot;settings_app_version&quot; is not translated in &quot;hi&quot; (Hindi), &quot;be&quot; (Belarusian), &quot;th&quot; (Thai), &quot;ne&quot; (Nepali), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;settings_app_version&quot;>PennyWise v%1$s&lt;/string>"
+        errorLine1="    &lt;string name=&quot;settings_app_version&quot;>FinSight v%1$s&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings_settings.xml"
@@ -8078,7 +8078,7 @@
     <issue
         id="MissingTranslation"
         message="&quot;settings_tracking_intro&quot; is not translated in &quot;cs&quot; (Czech), &quot;de&quot; (German), &quot;hi&quot; (Hindi), &quot;be&quot; (Belarusian), &quot;ru&quot; (Russian), &quot;pt&quot; (Portuguese), &quot;sw&quot; (Swahili), &quot;th&quot; (Thai), &quot;ne&quot; (Nepali), &quot;fr&quot; (French), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;settings_tracking_intro&quot;>PennyWise reads bank messages and notifications right on this phone to add transactions for you.&lt;/string>"
+        errorLine1="    &lt;string name=&quot;settings_tracking_intro&quot;>FinSight reads bank messages and notifications right on this phone to add transactions for you.&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings_settings.xml"
@@ -8133,7 +8133,7 @@
     <issue
         id="MissingTranslation"
         message="&quot;settings_notifications_intro&quot; is not translated in &quot;cs&quot; (Czech), &quot;de&quot; (German), &quot;hi&quot; (Hindi), &quot;be&quot; (Belarusian), &quot;ru&quot; (Russian), &quot;pt&quot; (Portuguese), &quot;sw&quot; (Swahili), &quot;th&quot; (Thai), &quot;ne&quot; (Nepali), &quot;fr&quot; (French), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;settings_notifications_intro&quot;>Choose what PennyWise tells you about. Each alert type can also be silenced on its own in system settings.&lt;/string>"
+        errorLine1="    &lt;string name=&quot;settings_notifications_intro&quot;>Choose what FinSight tells you about. Each alert type can also be silenced on its own in system settings.&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings_settings.xml"
@@ -8430,7 +8430,7 @@
     <issue
         id="MissingTranslation"
         message="&quot;learned_categories_subtitle&quot; is not translated in &quot;cs&quot; (Czech), &quot;ar&quot; (Arabic), &quot;de&quot; (German), &quot;hi&quot; (Hindi), &quot;be&quot; (Belarusian), &quot;ru&quot; (Russian), &quot;pt&quot; (Portuguese), &quot;sw&quot; (Swahili), &quot;th&quot; (Thai), &quot;ne&quot; (Nepali), &quot;fr&quot; (French), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;learned_categories_subtitle&quot;>Categories PennyWise remembers from your edits&lt;/string>"
+        errorLine1="    &lt;string name=&quot;learned_categories_subtitle&quot;>Categories FinSight remembers from your edits&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings_settings.xml"
@@ -8441,7 +8441,7 @@
     <issue
         id="MissingTranslation"
         message="&quot;learned_categories_intro&quot; is not translated in &quot;cs&quot; (Czech), &quot;ar&quot; (Arabic), &quot;de&quot; (German), &quot;hi&quot; (Hindi), &quot;be&quot; (Belarusian), &quot;ru&quot; (Russian), &quot;pt&quot; (Portuguese), &quot;sw&quot; (Swahili), &quot;th&quot; (Thai), &quot;ne&quot; (Nepali), &quot;fr&quot; (French), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;learned_categories_intro&quot;>When you change a transaction\&apos;s category, PennyWise remembers it for that merchant and uses it for new transactions. Remove one to stop that. Past transactions keep their category.&lt;/string>"
+        errorLine1="    &lt;string name=&quot;learned_categories_intro&quot;>When you change a transaction\&apos;s category, FinSight remembers it for that merchant and uses it for new transactions. Remove one to stop that. Past transactions keep their category.&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings_settings.xml"
@@ -8892,7 +8892,7 @@
     <issue
         id="PluralsCandidate"
         message="Formatting %d followed by words (&quot;transactions&quot;): This should probably be a plural rather than a string"
-        errorLine1="    &lt;string name=&quot;chat_welcome&quot;>Hi! I\&apos;m PennyWise AI.\n\nTell me what you spent and I\&apos;ll add it after you confirm — e.g. \&quot;coffee 120 at Starbucks\&quot; or \&quot;got 50000 salary\&quot;. Ask \&quot;how much on groceries this month?\&quot; for a total.\n\nThis month so far: %1$d transactions, %2$s spent.\nNothing is saved without your tap.&lt;/string>"
+        errorLine1="    &lt;string name=&quot;chat_welcome&quot;>Hi! I\&apos;m FinSight AI.\n\nTell me what you spent and I\&apos;ll add it after you confirm — e.g. \&quot;coffee 120 at Starbucks\&quot; or \&quot;got 50000 salary\&quot;. Ask \&quot;how much on groceries this month?\&quot; for a total.\n\nThis month so far: %1$d transactions, %2$s spent.\nNothing is saved without your tap.&lt;/string>"
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings_rules.xml"
@@ -9038,7 +9038,7 @@
         errorLine1="            val deviceId = Settings.Secure.getString("
         errorLine2="                           ^">
         <location
-            file="src/main/java/com/pennywiseai/tracker/utils/DeviceEncryption.kt"
+            file="src/main/java/com/finsight/tracker/utils/DeviceEncryption.kt"
             line="22"
             column="28"/>
     </issue>
@@ -9070,7 +9070,7 @@
         errorLine1="        val rate = &quot;⁦1 ${prompt.from} = ${prompt.rate.round(java.math.MathContext(4)).toPlainString()} ${prompt.to}⁩&quot;"
         errorLine2="                    ~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/settings/SettingsMoneyPages.kt"
+            file="src/main/java/com/finsight/tracker/presentation/settings/SettingsMoneyPages.kt"
             line="413"
             column="21"/>
     </issue>
@@ -9081,7 +9081,7 @@
         errorLine1="    return if (context.isRtlLayout) &quot;⁦$text⁩&quot; else text"
         errorLine2="                                     ~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/widget/WidgetUi.kt"
+            file="src/main/java/com/finsight/tracker/widget/WidgetUi.kt"
             line="286"
             column="38"/>
     </issue>
@@ -9092,7 +9092,7 @@
         errorLine1="                if (blurEffects &amp;&amp; Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {"
         errorLine2="                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/ui/components/CustomTitleTopAppBar.kt"
+            file="src/main/java/com/finsight/tracker/ui/components/CustomTitleTopAppBar.kt"
             line="297"
             column="36"/>
     </issue>
@@ -9125,7 +9125,7 @@
         errorLine1="                    (pagerState.currentPage - page) + pagerState.currentPageOffsetFraction"
         errorLine2="                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/ui/components/cards/BudgetCarousel.kt"
+            file="src/main/java/com/finsight/tracker/ui/components/cards/BudgetCarousel.kt"
             line="115"
             column="66"/>
     </issue>
@@ -9136,7 +9136,7 @@
         errorLine1="    private val walked = mutableStateOf(0)"
         errorLine2="                         ~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/receiver/QuickCategoryPickerActivity.kt"
+            file="src/main/java/com/finsight/tracker/receiver/QuickCategoryPickerActivity.kt"
             line="94"
             column="26"/>
     </issue>
@@ -9154,7 +9154,7 @@
 
     <issue
         id="Overdraw"
-        message="Possible overdraw: Root element paints background `?android:attr/colorBackground` with a theme that also paints a background (inferred theme is `@style/Theme.Pennywisecompose`)"
+        message="Possible overdraw: Root element paints background `?android:attr/colorBackground` with a theme that also paints a background (inferred theme is `@style/Theme.FinSightcompose`)"
         errorLine1="    android:background=&quot;?android:attr/colorBackground&quot;"
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
@@ -9165,7 +9165,7 @@
 
     <issue
         id="Overdraw"
-        message="Possible overdraw: Root element paints background `?android:attr/colorBackground` with a theme that also paints a background (inferred theme is `@style/Theme.Pennywisecompose`)"
+        message="Possible overdraw: Root element paints background `?android:attr/colorBackground` with a theme that also paints a background (inferred theme is `@style/Theme.FinSightcompose`)"
         errorLine1="    android:background=&quot;?android:attr/colorBackground&quot;"
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
@@ -9176,7 +9176,7 @@
 
     <issue
         id="Overdraw"
-        message="Possible overdraw: Root element paints background `?android:attr/colorBackground` with a theme that also paints a background (inferred theme is `@style/Theme.Pennywisecompose`)"
+        message="Possible overdraw: Root element paints background `?android:attr/colorBackground` with a theme that also paints a background (inferred theme is `@style/Theme.FinSightcompose`)"
         errorLine1="    android:background=&quot;?android:attr/colorBackground&quot;"
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
@@ -9187,7 +9187,7 @@
 
     <issue
         id="Overdraw"
-        message="Possible overdraw: Root element paints background `?android:attr/colorBackground` with a theme that also paints a background (inferred theme is `@style/Theme.Pennywisecompose`)"
+        message="Possible overdraw: Root element paints background `?android:attr/colorBackground` with a theme that also paints a background (inferred theme is `@style/Theme.FinSightcompose`)"
         errorLine1="    android:background=&quot;?android:attr/colorBackground&quot;"
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
@@ -9198,7 +9198,7 @@
 
     <issue
         id="Overdraw"
-        message="Possible overdraw: Root element paints background `?android:attr/colorBackground` with a theme that also paints a background (inferred theme is `@style/Theme.Pennywisecompose`)"
+        message="Possible overdraw: Root element paints background `?android:attr/colorBackground` with a theme that also paints a background (inferred theme is `@style/Theme.FinSightcompose`)"
         errorLine1="    android:background=&quot;?android:attr/colorBackground&quot;>"
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
@@ -9209,7 +9209,7 @@
 
     <issue
         id="Overdraw"
-        message="Possible overdraw: Root element paints background `?android:attr/colorBackground` with a theme that also paints a background (inferred theme is `@style/Theme.Pennywisecompose`)"
+        message="Possible overdraw: Root element paints background `?android:attr/colorBackground` with a theme that also paints a background (inferred theme is `@style/Theme.FinSightcompose`)"
         errorLine1="    android:background=&quot;?android:attr/colorBackground&quot;"
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
@@ -9220,7 +9220,7 @@
 
     <issue
         id="Overdraw"
-        message="Possible overdraw: Root element paints background `?android:attr/colorBackground` with a theme that also paints a background (inferred theme is `@style/Theme.Pennywisecompose`)"
+        message="Possible overdraw: Root element paints background `?android:attr/colorBackground` with a theme that also paints a background (inferred theme is `@style/Theme.FinSightcompose`)"
         errorLine1="    android:background=&quot;?android:attr/colorBackground&quot;"
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
@@ -9265,7 +9265,7 @@
     <issue
         id="UnusedResources"
         message="The resource `R.string.permission_description` appears to be unused"
-        errorLine1="    &lt;string name=&quot;permission_description&quot;>PennyWise can automatically detect and categorize your bank transactions from SMS messages, saving you time and effort.&lt;/string>"
+        errorLine1="    &lt;string name=&quot;permission_description&quot;>FinSight can automatically detect and categorize your bank transactions from SMS messages, saving you time and effort.&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings_rules.xml"
@@ -9287,7 +9287,7 @@
     <issue
         id="UnusedResources"
         message="The resource `R.string.permission_notification_description` appears to be unused"
-        errorLine1="    &lt;string name=&quot;permission_notification_description&quot;>Allow PennyWise to read transaction notifications from supported banking apps. This helps capture purchases when SMS is delayed or unavailable.&lt;/string>"
+        errorLine1="    &lt;string name=&quot;permission_notification_description&quot;>Allow FinSight to read transaction notifications from supported banking apps. This helps capture purchases when SMS is delayed or unavailable.&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings_rules.xml"
@@ -9386,7 +9386,7 @@
     <issue
         id="UnusedResources"
         message="The resource `R.string.chat_download_notification_description` appears to be unused"
-        errorLine1="    &lt;string name=&quot;chat_download_notification_description&quot;>Downloading AI chat assistant for PennyWise&lt;/string>"
+        errorLine1="    &lt;string name=&quot;chat_download_notification_description&quot;>Downloading AI chat assistant for FinSight&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings_rules.xml"
@@ -9400,7 +9400,7 @@
         errorLine1="        return dir.usableSpace >= Constants.ModelDownload.REQUIRED_SPACE_BYTES - part.length()"
         errorLine2="                   ~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/data/manager/ModelDownloader.kt"
+            file="src/main/java/com/finsight/tracker/data/manager/ModelDownloader.kt"
             line="180"
             column="20"/>
     </issue>
@@ -9411,7 +9411,7 @@
         errorLine1="                    .offset(x = indicatorOffset)"
         errorLine2="                     ~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/navigation/PennyWiseBottomNavigation.kt"
+            file="src/main/java/com/finsight/tracker/navigation/FinSightBottomNavigation.kt"
             line="268"
             column="22"/>
     </issue>
@@ -12682,7 +12682,7 @@
         errorLine1="        ShortcutManagerCompat.setDynamicShortcuts(this, listOf(shortcut))"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/MainActivity.kt"
+            file="src/main/java/com/finsight/tracker/MainActivity.kt"
             line="238"
             column="9"/>
     </issue>
@@ -12693,7 +12693,7 @@
         errorLine1="        check(prefs.edit().putStringSet(&quot;bank_account_merges&quot;, mappings.map { &quot;${it.key}:${it.value}&quot; }.toSet()).commit())"
         errorLine2="              ~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/data/preferences/BankAccountMergeStore.kt"
+            file="src/main/java/com/finsight/tracker/data/preferences/BankAccountMergeStore.kt"
             line="43"
             column="15"/>
     </issue>
@@ -12704,7 +12704,7 @@
         errorLine1="                        bitmap = Bitmap.createBitmap("
         errorLine2="                                 ^">
         <location
-            file="src/main/java/com/pennywiseai/tracker/ui/effects/BlurredAnimatedVisibility.kt"
+            file="src/main/java/com/finsight/tracker/ui/effects/BlurredAnimatedVisibility.kt"
             line="122"
             column="34"/>
     </issue>
@@ -12715,7 +12715,7 @@
         errorLine1="                            drawContext.canvas.nativeCanvas.save()"
         errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/ui/effects/BlurredAnimatedVisibility.kt"
+            file="src/main/java/com/finsight/tracker/ui/effects/BlurredAnimatedVisibility.kt"
             line="141"
             column="29"/>
     </issue>
@@ -12726,7 +12726,7 @@
         errorLine1="                                    try { Color(android.graphics.Color.parseColor(selectedColor)) }"
         errorLine2="                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/ui/components/CategoryEditDialog.kt"
+            file="src/main/java/com/finsight/tracker/ui/components/CategoryEditDialog.kt"
             line="242"
             column="49"/>
     </issue>
@@ -12737,7 +12737,7 @@
         errorLine1="            runCatching { Color(android.graphics.Color.parseColor(overrideHex)) }"
         errorLine2="                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/ui/icons/CategoryMapping.kt"
+            file="src/main/java/com/finsight/tracker/ui/icons/CategoryMapping.kt"
             line="129"
             column="33"/>
     </issue>
@@ -12748,7 +12748,7 @@
         errorLine1="        val userColor = userStyles[name]?.colorHex?.let { hex -> runCatching { Color(android.graphics.Color.parseColor(hex)) }.getOrNull() }"
         errorLine2="                                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/ui/icons/CategoryMapping.kt"
+            file="src/main/java/com/finsight/tracker/ui/icons/CategoryMapping.kt"
             line="132"
             column="86"/>
     </issue>
@@ -12759,7 +12759,7 @@
         errorLine1="    runCatching { Color(android.graphics.Color.parseColor(this)) }.getOrDefault(fallback)"
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/ui/components/ColorSwatchRow.kt"
+            file="src/main/java/com/finsight/tracker/ui/components/ColorSwatchRow.kt"
             line="38"
             column="25"/>
     </issue>
@@ -12767,10 +12767,10 @@
     <issue
         id="UseKtx"
         message="Use the KTX extension function `String.toUri` instead?"
-        errorLine1="                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(&quot;https://github.com/sarim2000/pennywiseai-tracker/issues/new/choose&quot;))"
+        errorLine1="                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(&quot;https://github.com/pixelgig/FinSight/issues/new&quot;))"
         errorLine2="                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/settings/FAQScreen.kt"
+            file="src/main/java/com/finsight/tracker/presentation/settings/FAQScreen.kt"
             line="275"
             column="65"/>
     </issue>
@@ -12781,7 +12781,7 @@
         errorLine1="        val folder = DocumentFile.fromTreeUri(context, Uri.parse(treeUri)) ?: return false"
         errorLine2="                                                       ~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/backup/folder/FolderBackupWriter.kt"
+            file="src/main/java/com/finsight/tracker/backup/folder/FolderBackupWriter.kt"
             line="16"
             column="56"/>
     </issue>
@@ -12792,7 +12792,7 @@
         errorLine1="        val folder = DocumentFile.fromTreeUri(context, Uri.parse(treeUri))"
         errorLine2="                                                       ~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/backup/folder/FolderBackupWriter.kt"
+            file="src/main/java/com/finsight/tracker/backup/folder/FolderBackupWriter.kt"
             line="25"
             column="56"/>
     </issue>
@@ -12803,7 +12803,7 @@
         errorLine1="                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(Constants.Links.DISCORD_URL))"
         errorLine2="                                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/home/HomeSheets.kt"
+            file="src/main/java/com/finsight/tracker/presentation/home/HomeSheets.kt"
             line="142"
             column="61"/>
     </issue>
@@ -12814,7 +12814,7 @@
         errorLine1="                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(&quot;market://details?id=${context.packageName}&quot;))"
         errorLine2="                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/home/HomeSheets.kt"
+            file="src/main/java/com/finsight/tracker/presentation/home/HomeSheets.kt"
             line="155"
             column="65"/>
     </issue>
@@ -12825,7 +12825,7 @@
         errorLine1="                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(&quot;https://play.google.com/store/apps/details?id=${context.packageName}&quot;))"
         errorLine2="                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/home/HomeSheets.kt"
+            file="src/main/java/com/finsight/tracker/presentation/home/HomeSheets.kt"
             line="158"
             column="65"/>
     </issue>
@@ -12836,7 +12836,7 @@
         errorLine1="        prefs.edit().putStringSet(KEY, keys).apply()"
         errorLine2="        ~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/data/preferences/IgnoredAccountsStore.kt"
+            file="src/main/java/com/finsight/tracker/data/preferences/IgnoredAccountsStore.kt"
             line="52"
             column="9"/>
     </issue>
@@ -12847,7 +12847,7 @@
         errorLine1="        prefs.edit().putString(normalize(sender), value).apply()"
         errorLine2="        ~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/data/preferences/LearnedSendersStore.kt"
+            file="src/main/java/com/finsight/tracker/data/preferences/LearnedSendersStore.kt"
             line="44"
             column="9"/>
     </issue>
@@ -12858,7 +12858,7 @@
         errorLine1="                    backendPrefs.edit().putBoolean(KEY_GPU_FAILED, false).commit()"
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/data/service/LlmServiceImpl.kt"
+            file="src/main/java/com/finsight/tracker/data/service/LlmServiceImpl.kt"
             line="100"
             column="21"/>
     </issue>
@@ -12869,7 +12869,7 @@
         errorLine1="                    if (gpuUnconfirmed) backendPrefs.edit().putBoolean(KEY_GPU_FAILED, false).commit()"
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/data/service/LlmServiceImpl.kt"
+            file="src/main/java/com/finsight/tracker/data/service/LlmServiceImpl.kt"
             line="136"
             column="41"/>
     </issue>
@@ -12880,7 +12880,7 @@
         errorLine1="                if (gpuUnconfirmed &amp;&amp; e.isContextFull()) backendPrefs.edit().putBoolean(KEY_GPU_FAILED, false).commit()"
         errorLine2="                                                         ~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/data/service/LlmServiceImpl.kt"
+            file="src/main/java/com/finsight/tracker/data/service/LlmServiceImpl.kt"
             line="140"
             column="58"/>
     </issue>
@@ -12891,7 +12891,7 @@
         errorLine1="            .onStart { if (gpuUnconfirmed) backendPrefs.edit().putBoolean(KEY_GPU_FAILED, true).commit() }"
         errorLine2="                                           ~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/data/service/LlmServiceImpl.kt"
+            file="src/main/java/com/finsight/tracker/data/service/LlmServiceImpl.kt"
             line="196"
             column="44"/>
     </issue>
@@ -12902,7 +12902,7 @@
         errorLine1="                    backendPrefs.edit().putBoolean(KEY_GPU_FAILED, false).apply()"
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/data/service/LlmServiceImpl.kt"
+            file="src/main/java/com/finsight/tracker/data/service/LlmServiceImpl.kt"
             line="204"
             column="21"/>
     </issue>
@@ -12910,10 +12910,10 @@
     <issue
         id="UseKtx"
         message="Use the KTX extension function `String.toUri` instead?"
-        errorLine1="                data = Uri.parse(&quot;pennywise://widget/sort/$transactionId&quot;)"
+        errorLine1="                data = Uri.parse(&quot;finsight://widget/sort/$transactionId&quot;)"
         errorLine2="                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/widget/RecentTransactionsWidget.kt"
+            file="src/main/java/com/finsight/tracker/widget/RecentTransactionsWidget.kt"
             line="233"
             column="24"/>
     </issue>
@@ -12921,10 +12921,10 @@
     <issue
         id="UseKtx"
         message="Use the KTX extension function `String.toUri` instead?"
-        errorLine1="                data = Uri.parse(&quot;pennywise://widget/sort/$transactionId&quot;)"
+        errorLine1="                data = Uri.parse(&quot;finsight://widget/sort/$transactionId&quot;)"
         errorLine2="                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/widget/RecentTransactionsWidget.kt"
+            file="src/main/java/com/finsight/tracker/widget/RecentTransactionsWidget.kt"
             line="233"
             column="24"/>
     </issue>
@@ -12935,7 +12935,7 @@
         errorLine1="                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(Constants.Links.USER_GUIDE_URL)))"
         errorLine2="                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/settings/SettingsScreen.kt"
+            file="src/main/java/com/finsight/tracker/presentation/settings/SettingsScreen.kt"
             line="269"
             column="70"/>
     </issue>
@@ -12943,10 +12943,10 @@
     <issue
         id="UseKtx"
         message="Use the KTX extension function `String.toUri` instead?"
-        errorLine1="                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(&quot;https://github.com/sarim2000/pennywiseai-tracker/issues/new/choose&quot;))"
+        errorLine1="                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(&quot;https://github.com/pixelgig/FinSight/issues/new&quot;))"
         errorLine2="                                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/settings/SettingsScreen.kt"
+            file="src/main/java/com/finsight/tracker/presentation/settings/SettingsScreen.kt"
             line="281"
             column="61"/>
     </issue>
@@ -12957,7 +12957,7 @@
         errorLine1="                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))"
         errorLine2="                                                            ~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/settings/SettingsViewModel.kt"
+            file="src/main/java/com/finsight/tracker/presentation/settings/SettingsViewModel.kt"
             line="549"
             column="61"/>
     </issue>
@@ -12968,7 +12968,7 @@
         errorLine1="        prefs.edit().putString(KEY_TEMPLATES, JSON.encodeToString(SERIALIZER, templates)).apply()"
         errorLine2="        ~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/data/preferences/TaughtTemplatesStore.kt"
+            file="src/main/java/com/finsight/tracker/data/preferences/TaughtTemplatesStore.kt"
             line="83"
             column="9"/>
     </issue>
@@ -12979,7 +12979,7 @@
         errorLine1="        prefs.edit().putStringSet(KEY_PACKAGES, updated).apply()"
         errorLine2="        ~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/data/preferences/TrackedNotificationAppsStore.kt"
+            file="src/main/java/com/finsight/tracker/data/preferences/TrackedNotificationAppsStore.kt"
             line="38"
             column="9"/>
     </issue>
@@ -12990,7 +12990,7 @@
         errorLine1="                                                Intent(Intent.ACTION_VIEW, Uri.parse(reportUrl))"
         errorLine2="                                                                           ~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/transactions/TransactionDetailScreen.kt"
+            file="src/main/java/com/finsight/tracker/presentation/transactions/TransactionDetailScreen.kt"
             line="288"
             column="76"/>
     </issue>
@@ -13001,7 +13001,7 @@
         errorLine1="                val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {"
         errorLine2="                                                        ~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/unrecognized/UnrecognizedSmsViewModel.kt"
+            file="src/main/java/com/finsight/tracker/presentation/unrecognized/UnrecognizedSmsViewModel.kt"
             line="232"
             column="57"/>
     </issue>
@@ -13012,7 +13012,7 @@
         errorLine1="                            android.net.Uri.parse(Constants.Links.DISCORD_URL),"
         errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/paywall/UpgradeSheet.kt"
+            file="src/main/java/com/finsight/tracker/presentation/paywall/UpgradeSheet.kt"
             line="132"
             column="29"/>
     </issue>
@@ -13023,7 +13023,7 @@
         errorLine1="                        android.net.Uri.parse("
         errorLine2="                        ^">
         <location
-            file="src/main/java/com/pennywiseai/tracker/presentation/paywall/UpgradeSheet.kt"
+            file="src/main/java/com/finsight/tracker/presentation/paywall/UpgradeSheet.kt"
             line="724"
             column="25"/>
     </issue>
@@ -13034,7 +13034,7 @@
         errorLine1="    return isRtlLayout != (TextUtils.getLayoutDirectionFromLocale(device) == View.LAYOUT_DIRECTION_RTL)"
         errorLine2="                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/widget/WidgetUi.kt"
+            file="src/main/java/com/finsight/tracker/widget/WidgetUi.kt"
             line="95"
             column="28"/>
     </issue>
@@ -13045,7 +13045,7 @@
         errorLine1="        else -> readCsv(String(bytes, Charsets.UTF_8).removePrefix(&quot;﻿&quot;))"
         errorLine2="                                                                    ~">
         <location
-            file="src/main/java/com/pennywiseai/tracker/data/statement/StatementTable.kt"
+            file="src/main/java/com/finsight/tracker/data/statement/StatementTable.kt"
             line="114"
             column="69"/>
     </issue>
