@@ -17,16 +17,16 @@ import kotlin.math.absoluteValue
  * the same color across the chart and list.
  */
 private val TagPalette = listOf(
-    Color(0xFF4285F4),
-    Color(0xFFEA4335),
-    Color(0xFFFBBC05),
-    Color(0xFF34A853),
-    Color(0xFFAB47BC),
-    Color(0xFF00ACC1),
-    Color(0xFFFF7043),
-    Color(0xFF9E9D24),
-    Color(0xFF5C6BC0),
-    Color(0xFFEC407A)
+    Color(0xFF2B6CB0), // Steel blue
+    Color(0xFF0E9F8E), // Mint teal
+    Color(0xFF5B63D3), // Soft indigo
+    Color(0xFFD97706), // Warm amber
+    Color(0xFFD9534F), // Muted coral
+    Color(0xFF0891B2), // Deep cyan
+    Color(0xFF8B5CF6), // Iris violet
+    Color(0xFF475569), // Cool slate
+    Color(0xFFBE5A83), // Berry rose
+    Color(0xFF0F766E)  // Deep sea teal
 )
 
 fun tagColor(name: String): Color {

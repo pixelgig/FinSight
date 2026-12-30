@@ -138,6 +138,22 @@ class LlmRepository @Inject constructor(
         _pendingAction.value = card.copy(rows = change(card.rows))
     }
 
+    /** Proposes a zero-LLM quick text transaction directly onto the confirmation card. */
+    suspend fun proposeQuickDraft(draft: TransactionDraft) {
+        val userMsg = ChatMessage(id = QUICK_ID + UUID.randomUUID(), message = draft.sourceText, isUser = true)
+        runCatching { chatDao.insertMessage(userMsg) }
+        val rows = TransactionDraft.reviewRows(listOf(draft))
+        _pendingAction.value = PendingChatAction.Add(rows)
+        val line = amountLine(draft.amount, draft.currency, draft.type, draft.merchant)
+        val reply = context.getString(
+            R.string.chat_reply_add,
+            "$line · ${draft.category} · ${draft.accountLabel} · ${draft.date.format(DAY_MONTH)}"
+        )
+        val aiMsg = ChatMessage(id = QUICK_ID + UUID.randomUUID(), message = reply, isUser = false)
+        _lastReply.value = ReplySubject(messageId = aiMsg.id, tool = FinSightTools.ADD_TRANSACTIONS)
+        runCatching { chatDao.insertMessage(aiMsg) }
+    }
+
     /** The card was cancelled, left or superseded: nothing changed, and the model hears that. */
     fun clearPendingAction() {
         _pendingAction.value?.let {

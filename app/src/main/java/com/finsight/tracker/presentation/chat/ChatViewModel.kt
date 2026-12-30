@@ -345,8 +345,30 @@ class ChatViewModel @Inject constructor(
         // A new message supersedes any card still waiting from the last one.
         llmRepository.clearPendingAction()
 
+        // Hybrid fast-path: route common questions directly to local DB with zero LLM latency.
+        HybridAskRouter.match(message)?.let { quickAction ->
+            runQuickAction(quickAction, message)
+            return
+        }
+
+        // Zero-LLM quick expense entry ("dinner 450", "paid 250 uber", "received 5000 salary").
         sendJob = viewModelScope.launch {
-            // The last reply's mascot goes as the new request starts.
+            val baseCurrency = runCatching { userPreferencesRepository.baseCurrency.first() }.getOrDefault("INR")
+            val quickDraft = QuickExpenseParser.parse(
+                rawMessage = message,
+                baseCurrency = baseCurrency,
+                defaultAccountLabel = context.getString(R.string.chat_account_none),
+                categoryResolver = { merchant ->
+                    com.finsight.tracker.data.database.entity.BuiltinCategoryNames.current(
+                        com.finsight.shared.domain.mapping.SharedCategoryMapping.getCategory(merchant)
+                    )
+                }
+            )
+            if (quickDraft != null) {
+                llmRepository.proposeQuickDraft(quickDraft)
+                return@launch
+            }
+            // Fall through to full on-device LLM.
             _uiState.value = _uiState.value.copy(
                 isLoading = true,
                 error = null,
@@ -465,7 +487,9 @@ class ChatViewModel @Inject constructor(
         _uiState.value = _uiState.value.copy(error = null)
     }
 
-    fun startModelDownload() = modelDownloader.start()
+    fun startModelDownload(
+        spec: Constants.ModelDownload.ModelSpec = modelRepository.getActiveModelSpec()
+    ) = modelDownloader.start(spec)
 
     fun checkAndResumeDownload() {
         viewModelScope.launch {

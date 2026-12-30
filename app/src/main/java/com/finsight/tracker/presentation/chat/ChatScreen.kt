@@ -63,7 +63,6 @@ import com.finsight.tracker.ui.components.mascot.Mascot
 import com.finsight.tracker.ui.components.mascot.MascotMood
 import com.finsight.tracker.ui.components.mascot.MascotShape
 import com.finsight.tracker.ui.components.mascot.REACTION_HOLD_MS
-import com.finsight.tracker.ui.components.mascot.typingGaze
 import com.finsight.tracker.ui.components.readableProgressColors
 import com.finsight.tracker.ui.components.visibleTrack
 import com.finsight.tracker.ui.effects.overScrollVertical
@@ -247,7 +246,7 @@ fun ChatScreen(
                                     downloadProgress = downloadProgress,
                                     downloadedMB = downloadedMB,
                                     totalMB = totalMB,
-                                    onDownload = viewModel::startModelDownload,
+                                    onDownload = { viewModel.startModelDownload(it) },
                                     onCancel = viewModel::cancelDownload,
                                     onSettings = onNavigateToSettings
                                 )
@@ -616,7 +615,7 @@ private fun ModelRequiredPrompt(
     downloadProgress: Int,
     downloadedMB: Long,
     totalMB: Long,
-    onDownload: () -> Unit,
+    onDownload: (com.finsight.tracker.core.Constants.ModelDownload.ModelSpec) -> Unit,
     onCancel: () -> Unit,
     onSettings: () -> Unit
 ) {
@@ -663,16 +662,86 @@ private fun ModelRequiredPrompt(
                 Text(stringResource(R.string.chat_cancel))
             }
         } else {
-            com.finsight.tracker.ui.components.ModelUnsupportedNote()
-            Button(onClick = onDownload, enabled = com.finsight.tracker.ui.components.canRunAiModel(), shapes = ButtonDefaults.shapes()) {
-                Icon(
-                    Icons.Default.Download,
-                    contentDescription = null,
-                    modifier = Modifier.size(Dimensions.Icon.small)
-                )
-                Spacer(modifier = Modifier.width(Spacing.xs))
-                Text(stringResource(R.string.ask_model_missing_action, totalMB))
+            // Hybrid Instant + Compact + Full model comparison cards
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(Spacing.sm)
+            ) {
+                com.finsight.tracker.core.Constants.ModelDownload.MODEL_CATALOG.forEach { spec ->
+                    val isBuiltIn = spec.id == "hybrid_instant"
+                    val cardShape = RoundedCornerShape(20.dp)
+                    Surface(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = cardShape,
+                        color = if (isBuiltIn) {
+                            MaterialTheme.colorScheme.secondaryContainer
+                        } else {
+                            MaterialTheme.colorScheme.surfaceContainerLow
+                        },
+                        border = androidx.compose.foundation.BorderStroke(
+                            Dimensions.Component.hairline,
+                            MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
+                        )
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(Spacing.md),
+                            verticalArrangement = Arrangement.spacedBy(Spacing.xs)
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(
+                                    text = spec.name,
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = if (isBuiltIn) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurface,
+                                    modifier = Modifier.weight(1f)
+                                )
+                                Text(
+                                    text = if (spec.downloadSizeMb == 0L) "0 MB · Active" else "${spec.downloadSizeMb} MB",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = if (isBuiltIn) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            Text(
+                                text = spec.capabilities,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = if (isBuiltIn) MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.85f) else MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            Text(
+                                text = if (spec.downloadSizeMb == 0L) {
+                                    "Recommended: ${spec.minRamGb} GB+ RAM · Works offline right now"
+                                } else {
+                                    "Needs ~${spec.requiredSpaceMb} MB free · ${spec.minRamGb} GB+ RAM"
+                                },
+                                style = MaterialTheme.typography.labelSmall,
+                                color = if (isBuiltIn) MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.7f) else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f)
+                            )
+                            if (spec.availableForDownload) {
+                                Spacer(modifier = Modifier.height(Spacing.xxs))
+                                Button(
+                                    onClick = { onDownload(spec) },
+                                    enabled = com.finsight.tracker.ui.components.canRunAiModel(),
+                                    modifier = Modifier.fillMaxWidth(),
+                                    shapes = ButtonDefaults.shapes()
+                                ) {
+                                    Icon(
+                                        Icons.Default.Download,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(Dimensions.Icon.small)
+                                    )
+                                    Spacer(modifier = Modifier.width(Spacing.xs))
+                                    Text("Download (${spec.downloadSizeMb} MB)")
+                                }
+                            }
+                        }
+                    }
+                }
             }
+            Spacer(modifier = Modifier.height(Spacing.xs))
+            com.finsight.tracker.ui.components.ModelUnsupportedNote()
         }
         TextButton(onClick = onSettings, shapes = ButtonDefaults.shapes()) {
             Text(stringResource(R.string.chat_settings))
@@ -1069,7 +1138,6 @@ private fun ChatHero(happy: Boolean, typedLength: Int, modifier: Modifier = Modi
             Mascot(
                 size = Dimensions.Component.chatHeroMascot,
                 mood = if (happy) MascotMood.Happy else MascotMood.Calm,
-                look = if (typedLength > 0) typingGaze(typedLength) else null,
                 interactive = true,
                 alive = true,
                 tint = MaterialTheme.colorScheme.onPrimaryContainer,

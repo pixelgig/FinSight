@@ -16,6 +16,10 @@ import androidx.work.Data
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import com.finsight.tracker.R
+import com.finsight.tracker.core.Constants
+import com.finsight.tracker.data.manager.ModelDownloader
+import com.finsight.tracker.data.repository.ModelRepository
+import com.finsight.tracker.data.repository.ModelState
 import com.finsight.tracker.data.backup.BackupImporter
 import com.finsight.tracker.data.backup.ImportResult
 import com.finsight.tracker.data.backup.ImportStrategy
@@ -62,6 +66,7 @@ enum class OnBoardingStep {
     PERMISSIONS,
     BACKGROUND_ACCESS,
     SMS_SCAN,
+    AI_SETUP,
     ACCOUNT_SETUP
 }
 
@@ -106,8 +111,16 @@ class OnBoardingViewModel @Inject constructor(
     private val accountBalanceRepository: AccountBalanceRepository,
     private val transactionRepository: TransactionRepository,
     private val backupImporter: BackupImporter,
+    private val modelDownloader: ModelDownloader,
+    private val modelRepository: ModelRepository,
     @param:ApplicationContext private val context: Context
 ) : ViewModel() {
+
+    val modelState: kotlinx.coroutines.flow.Flow<ModelState> = modelRepository.modelState
+    val downloadProgress = modelDownloader.progress
+
+    fun startModelDownload(spec: Constants.ModelDownload.ModelSpec) = modelDownloader.start(spec)
+    fun cancelModelDownload() = modelDownloader.cancel()
 
     val currencies = CurrencyUtils.sortCurrencies(CurrencyUtils.getAllSupportedCurrencies())
 
@@ -213,12 +226,13 @@ class OnBoardingViewModel @Inject constructor(
                 if (_uiState.value.smsPermissionGranted) {
                     OnBoardingStep.BACKGROUND_ACCESS
                 } else {
-                    // Skip the SMS-only steps if permissions not granted
-                    OnBoardingStep.ACCOUNT_SETUP
+                    // Manual entry path: skip SMS/background/scan steps straight to AI setup.
+                    OnBoardingStep.AI_SETUP
                 }
             }
             OnBoardingStep.BACKGROUND_ACCESS -> OnBoardingStep.SMS_SCAN
-            OnBoardingStep.SMS_SCAN -> OnBoardingStep.ACCOUNT_SETUP
+            OnBoardingStep.SMS_SCAN -> OnBoardingStep.AI_SETUP
+            OnBoardingStep.AI_SETUP -> OnBoardingStep.ACCOUNT_SETUP
             OnBoardingStep.ACCOUNT_SETUP -> OnBoardingStep.ACCOUNT_SETUP // Already last
         }
         _uiState.update { it.copy(currentStep = nextStep) }
@@ -233,13 +247,14 @@ class OnBoardingViewModel @Inject constructor(
             OnBoardingStep.PERMISSIONS -> OnBoardingStep.PROFILE
             OnBoardingStep.BACKGROUND_ACCESS -> OnBoardingStep.PERMISSIONS
             OnBoardingStep.SMS_SCAN -> OnBoardingStep.BACKGROUND_ACCESS
-            OnBoardingStep.ACCOUNT_SETUP -> {
+            OnBoardingStep.AI_SETUP -> {
                 if (_uiState.value.smsPermissionGranted) {
                     OnBoardingStep.SMS_SCAN
                 } else {
                     OnBoardingStep.PERMISSIONS
                 }
             }
+            OnBoardingStep.ACCOUNT_SETUP -> OnBoardingStep.AI_SETUP
         }
         _uiState.update { it.copy(currentStep = previousStep) }
         saveProgress()

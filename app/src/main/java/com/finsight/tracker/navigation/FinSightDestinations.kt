@@ -218,10 +218,6 @@ data object AiAccess : NavKey
 @Serializable
 data object Conscience : NavKey
 
-/** Developer mode's mascot playground. It opens inside the tab, under the bottom bar. */
-@Serializable
-data object MascotPlayground : NavKey
-
 @Serializable
 data object BackgroundAccess : NavKey
 

@@ -204,6 +204,7 @@ fun OnBoardingScreen(
                         OnBoardingStep.PERMISSIONS -> viewModel.goToNextStep()
                         OnBoardingStep.BACKGROUND_ACCESS -> viewModel.goToNextStep()
                         OnBoardingStep.SMS_SCAN -> leaveScanStep()
+                        OnBoardingStep.AI_SETUP -> viewModel.goToNextStep()
                         OnBoardingStep.ACCOUNT_SETUP -> {
                             viewModel.completeOnboarding(onOnboardingComplete)
                         }
@@ -213,6 +214,7 @@ fun OnBoardingScreen(
                     when (uiState.currentStep) {
                         OnBoardingStep.PERMISSIONS -> viewModel.goToNextStep()
                         OnBoardingStep.SMS_SCAN -> leaveScanStep()
+                        OnBoardingStep.AI_SETUP -> viewModel.goToNextStep()
                         OnBoardingStep.ACCOUNT_SETUP -> {
                             viewModel.completeOnboarding(onOnboardingComplete)
                         }
@@ -263,6 +265,9 @@ fun OnBoardingScreen(
                 OnBoardingStep.SMS_SCAN -> SmsScanStep(
                     uiState = uiState,
                     showNotificationReason = askNotifications
+                )
+                OnBoardingStep.AI_SETUP -> AiSetupStep(
+                    viewModel = viewModel
                 )
                 OnBoardingStep.ACCOUNT_SETUP -> AccountSetupStep(
                     uiState = uiState,
@@ -673,12 +678,22 @@ private fun PermissionsStep(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Icon(
-            imageVector = Icons.Filled.MailOutline,
-            contentDescription = null,
-            modifier = Modifier.size(HERO_ICON_SIZE_SMALL),
-            tint = MaterialTheme.colorScheme.primary
-        )
+        val iconBadgeShape = RoundedCornerShape(24.dp)
+        Box(
+            modifier = Modifier
+                .size(HERO_ICON_SIZE_SMALL)
+                .clip(iconBadgeShape)
+                .background(MaterialTheme.colorScheme.primaryContainer)
+                .border(Dimensions.Component.hairline, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.50f), iconBadgeShape),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = Icons.Filled.MailOutline,
+                contentDescription = null,
+                modifier = Modifier.size(Dimensions.Icon.emptyStateGlyph),
+                tint = MaterialTheme.colorScheme.onPrimaryContainer
+            )
+        }
 
         Spacer(modifier = Modifier.height(Spacing.lg))
 
@@ -696,6 +711,15 @@ private fun PermissionsStep(
             style = MaterialTheme.typography.bodyLarge,
             textAlign = TextAlign.Center,
             color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+
+        Spacer(modifier = Modifier.height(Spacing.sm))
+
+        Text(
+            text = "Real-time SMS auto-tracking turns on automatically as soon as you allow access — new bank messages are categorized privately on your phone the moment they arrive.",
+            style = MaterialTheme.typography.bodySmall,
+            textAlign = TextAlign.Center,
+            color = MaterialTheme.colorScheme.primary
         )
 
         Spacer(modifier = Modifier.height(Spacing.lg))
@@ -752,6 +776,15 @@ private fun PermissionsStep(
                 }
             }
         } else {
+            Text(
+                text = "Choose Manual entry instead to log transactions by hand, share receipts, or import PDF/CSV statements anytime.",
+                style = MaterialTheme.typography.bodySmall,
+                textAlign = TextAlign.Center,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+
+            Spacer(modifier = Modifier.height(Spacing.md))
+
             Button(
                 onClick = smsAccess.request,
                 modifier = Modifier.fillMaxWidth(),
@@ -868,12 +901,22 @@ private fun SmsScanStep(uiState: OnBoardingUiState, showNotificationReason: Bool
                 )
             }
         } else if (uiState.scanCompleted) {
-            Icon(
-                imageVector = Icons.Default.Check,
-                contentDescription = null,
-                modifier = Modifier.size(Dimensions.Icon.emptyStateContainer),
-                tint = MaterialTheme.colorScheme.primary
-            )
+            val iconBadgeShape = RoundedCornerShape(24.dp)
+            Box(
+                modifier = Modifier
+                    .size(HERO_ICON_SIZE_SMALL)
+                    .clip(iconBadgeShape)
+                    .background(MaterialTheme.colorScheme.primaryContainer)
+                    .border(Dimensions.Component.hairline, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.50f), iconBadgeShape),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Check,
+                    contentDescription = null,
+                    modifier = Modifier.size(Dimensions.Icon.emptyStateGlyph),
+                    tint = MaterialTheme.colorScheme.onPrimaryContainer
+                )
+            }
 
             Spacer(modifier = Modifier.height(Spacing.lg))
 
@@ -908,12 +951,22 @@ private fun SmsScanStep(uiState: OnBoardingUiState, showNotificationReason: Bool
             ErrorState(message = stringResource(R.string.sms_scan_failed))
         } else {
             // Not started yet
-            Icon(
-                imageVector = Icons.Filled.MailOutline,
-                contentDescription = null,
-                modifier = Modifier.size(Dimensions.Icon.emptyStateContainer),
-                tint = MaterialTheme.colorScheme.primary
-            )
+            val iconBadgeShape = RoundedCornerShape(24.dp)
+            Box(
+                modifier = Modifier
+                    .size(HERO_ICON_SIZE_SMALL)
+                    .clip(iconBadgeShape)
+                    .background(MaterialTheme.colorScheme.primaryContainer)
+                    .border(Dimensions.Component.hairline, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.50f), iconBadgeShape),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Filled.MailOutline,
+                    contentDescription = null,
+                    modifier = Modifier.size(Dimensions.Icon.emptyStateGlyph),
+                    tint = MaterialTheme.colorScheme.onPrimaryContainer
+                )
+            }
 
             Spacer(modifier = Modifier.height(Spacing.lg))
 
@@ -983,6 +1036,148 @@ private fun MissingBankCard() {
     }
 }
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun AiSetupStep(viewModel: OnBoardingViewModel) {
+    val modelState by viewModel.modelState.collectAsStateWithLifecycle(initialValue = com.finsight.tracker.data.repository.ModelState.NOT_DOWNLOADED)
+    val progress by viewModel.downloadProgress.collectAsStateWithLifecycle()
+    val isDownloading = modelState == com.finsight.tracker.data.repository.ModelState.DOWNLOADING
+    val downloadedMb = progress.downloadedBytes / (1024L * 1024L)
+    val totalMb = (progress.totalBytes / (1024L * 1024L)).coerceAtLeast(1L)
+    val pct = (progress.downloadedBytes.toFloat() / progress.totalBytes.coerceAtLeast(1L)).coerceIn(0f, 1f)
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .overScrollVertical()
+            .verticalScroll(rememberScrollState())
+            .padding(Spacing.lg),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(Spacing.md)
+    ) {
+        Spacer(modifier = Modifier.height(Spacing.sm))
+
+        Text(
+            text = "Choose your AI assistant",
+            style = MaterialTheme.typography.headlineMedium,
+            textAlign = TextAlign.Center,
+            fontWeight = FontWeight.Bold
+        )
+        Text(
+            text = "FinSight already answers common questions and logs quick text offline with 0 MB. Optionally download an on-device AI model now — or skip and grab one later from Ask.",
+            style = MaterialTheme.typography.bodyMedium,
+            textAlign = TextAlign.Center,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+
+        if (isDownloading) {
+            val progressColors = readableProgressColors()
+            Surface(
+                shape = RoundedCornerShape(20.dp),
+                color = MaterialTheme.colorScheme.primaryContainer,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(
+                    modifier = Modifier.padding(Spacing.md),
+                    verticalArrangement = Arrangement.spacedBy(Spacing.sm)
+                ) {
+                    Text(
+                        text = stringResource(R.string.chat_downloading_model),
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer
+                    )
+                    Text(
+                        text = stringResource(R.string.chat_download_progress, downloadedMb, totalMb),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer
+                    )
+                    LinearWavyProgressIndicator(
+                        progress = { pct },
+                        modifier = Modifier.fillMaxWidth(),
+                        color = progressColors.indicator,
+                        trackColor = progressColors.track
+                    )
+                    TextButton(
+                        onClick = viewModel::cancelModelDownload,
+                        modifier = Modifier.align(Alignment.End)
+                    ) {
+                        Text(stringResource(R.string.chat_cancel))
+                    }
+                }
+            }
+        }
+
+        com.finsight.tracker.core.Constants.ModelDownload.MODEL_CATALOG.forEach { spec ->
+            val isBuiltIn = spec.id == "hybrid_instant"
+            val cardShape = RoundedCornerShape(20.dp)
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = cardShape,
+                color = if (isBuiltIn) {
+                    MaterialTheme.colorScheme.secondaryContainer
+                } else {
+                    MaterialTheme.colorScheme.surfaceContainerLow
+                },
+                border = BorderStroke(
+                    Dimensions.Component.hairline,
+                    MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
+                )
+            ) {
+                Column(
+                    modifier = Modifier.padding(Spacing.md),
+                    verticalArrangement = Arrangement.spacedBy(Spacing.xs)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = spec.name,
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.SemiBold,
+                            color = if (isBuiltIn) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.weight(1f)
+                        )
+                        Text(
+                            text = if (spec.downloadSizeMb == 0L) "0 MB · Ready" else "${spec.downloadSizeMb} MB",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = if (isBuiltIn) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Text(
+                        text = spec.capabilities,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = if (isBuiltIn) MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.85f) else MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Text(
+                        text = if (spec.downloadSizeMb == 0L) {
+                            "Recommended: ${spec.minRamGb} GB+ RAM · Always active offline"
+                        } else {
+                            "Needs ~${spec.requiredSpaceMb} MB free · ${spec.minRamGb} GB+ RAM"
+                        },
+                        style = MaterialTheme.typography.labelSmall,
+                        color = if (isBuiltIn) MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.7f) else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f)
+                    )
+                    if (spec.availableForDownload && !isDownloading) {
+                        Spacer(modifier = Modifier.height(Spacing.xxs))
+                        Button(
+                            onClick = { viewModel.startModelDownload(spec) },
+                            enabled = com.finsight.tracker.ui.components.canRunAiModel(),
+                            modifier = Modifier.fillMaxWidth(),
+                            shapes = ButtonDefaults.shapes()
+                        ) {
+                            Text("Download (${spec.downloadSizeMb} MB)")
+                        }
+                    }
+                }
+            }
+        }
+        com.finsight.tracker.ui.components.ModelUnsupportedNote()
+    }
+}
+
 @Composable
 private fun AccountSetupStep(
     uiState: OnBoardingUiState,
@@ -999,12 +1194,22 @@ private fun AccountSetupStep(
         Spacer(modifier = Modifier.height(Spacing.xl))
 
         if (uiState.accounts.isEmpty()) {
-            Icon(
-                imageVector = Icons.Filled.AccountBalance,
-                contentDescription = null,
-                modifier = Modifier.size(Dimensions.Icon.emptyStateContainer),
-                tint = MaterialTheme.colorScheme.primary
-            )
+            val iconBadgeShape = RoundedCornerShape(24.dp)
+            Box(
+                modifier = Modifier
+                    .size(HERO_ICON_SIZE_SMALL)
+                    .clip(iconBadgeShape)
+                    .background(MaterialTheme.colorScheme.primaryContainer)
+                    .border(Dimensions.Component.hairline, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.50f), iconBadgeShape),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Filled.AccountBalance,
+                    contentDescription = null,
+                    modifier = Modifier.size(Dimensions.Icon.emptyStateGlyph),
+                    tint = MaterialTheme.colorScheme.onPrimaryContainer
+                )
+            }
 
             Spacer(modifier = Modifier.height(Spacing.lg))
 
@@ -1067,10 +1272,14 @@ private fun AccountSetupStep(
                         else
                             MaterialTheme.colorScheme.surfaceContainerHigh
                     ),
+                    shape = MaterialTheme.shapes.large,
                     border = if (isSelected) BorderStroke(
                         Spacing.xxs,
                         MaterialTheme.colorScheme.primary
-                    ) else null,
+                    ) else BorderStroke(
+                        Dimensions.Component.hairline,
+                        MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.50f)
+                    ),
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(vertical = Spacing.xs)
@@ -1140,7 +1349,10 @@ private fun StepIndicator(
             Box(
                 modifier = Modifier
                     .padding(horizontal = Spacing.xs)
-                    .size(if (isActive) STEP_DOT_ACTIVE else STEP_DOT_INACTIVE)
+                    .size(
+                        width = if (isActive) STEP_DOT_ACTIVE_WIDTH else STEP_DOT_INACTIVE,
+                        height = if (isActive) STEP_DOT_ACTIVE else STEP_DOT_INACTIVE
+                    )
                     .clip(CircleShape)
                     .then(
                         if (isActive || isPast) {
@@ -1264,7 +1476,7 @@ private fun OnBoardingBottomBar(
                     OnBoardingStep.PERMISSIONS -> {
                         if (!uiState.smsPermissionGranted) {
                             TextButton(onClick = onSkip, shapes = ButtonDefaults.shapes()) {
-                                Text(stringResource(R.string.onboarding_skip))
+                                Text("Manual entry instead")
                             }
                         }
                         if (uiState.smsPermissionGranted) {
@@ -1301,6 +1513,15 @@ private fun OnBoardingBottomBar(
                             Button(onClick = onNext, shapes = ButtonDefaults.shapes()) {
                                 Text(stringResource(R.string.onboarding_continue))
                             }
+                        }
+                    }
+
+                    OnBoardingStep.AI_SETUP -> {
+                        TextButton(onClick = onSkip, shapes = ButtonDefaults.shapes()) {
+                            Text("Skip for now")
+                        }
+                        Button(onClick = onNext, shapes = ButtonDefaults.shapes()) {
+                            Text(stringResource(R.string.onboarding_continue))
                         }
                     }
 
@@ -1357,4 +1578,5 @@ private val HERO_ICON_SIZE_SMALL = 80.dp
 private val OPTION_TILE_SIZE = 72.dp
 private val SELECTION_RING_WIDTH = 3.dp
 private val STEP_DOT_ACTIVE = Spacing.sm
+private val STEP_DOT_ACTIVE_WIDTH = 24.dp
 private val STEP_DOT_INACTIVE = 6.dp

@@ -53,6 +53,88 @@ object Constants {
         const val MODEL_SIZE_MB = 1524L
         const val MODEL_SIZE_BYTES = 1_597_931_520L
         const val REQUIRED_SPACE_BYTES = 3_195_863_040L // ~3.0GB (2x model size for safety)
+
+        const val COMPACT_MODEL_ID = "qwen2_5_0_5b_compact"
+        const val COMPACT_MODEL_FILE_NAME = "Qwen2.5-0.5B-Instruct-int8.litertlm"
+        const val COMPACT_MODEL_URL =
+            "https://github.com/pixelgig/FinSight/releases/download/models-v1/$COMPACT_MODEL_FILE_NAME"
+        const val COMPACT_MODEL_SHA256 =
+            "6e74053e9883027b2d5c61908ef542f6e49d894d76267de99fdaca1a16bffab4"
+        const val COMPACT_MODEL_SIZE_MB = 617L
+        const val COMPACT_MODEL_SIZE_BYTES = 647_394_224L
+        const val COMPACT_REQUIRED_SPACE_BYTES = 1_294_788_448L // ~1.2GB (2x model size for safety)
+
+        const val FULL_MODEL_ID = "qwen2_5_1_5b_full"
+
+        /**
+         * Capabilities and storage footprint shown in the Ask model picker.
+         * Hybrid Instant runs with zero download; Compact is self-hosted on GitHub Releases;
+         * Full is the verified R2 build.
+         */
+        data class ModelSpec(
+            val id: String,
+            val name: String,
+            val fileName: String,
+            val url: String,
+            val sha256: String,
+            val downloadSizeMb: Long,
+            val downloadSizeBytes: Long,
+            val requiredSpaceMb: Long,
+            val requiredSpaceBytes: Long,
+            val minRamGb: Int,
+            val capabilities: String,
+            val availableForDownload: Boolean,
+        )
+
+        val MODEL_CATALOG: List<ModelSpec> = listOf(
+            ModelSpec(
+                id = "hybrid_instant",
+                name = "Instant Hybrid (Built-in)",
+                fileName = "",
+                url = "",
+                sha256 = "",
+                downloadSizeMb = 0L,
+                downloadSizeBytes = 0L,
+                requiredSpaceMb = 0L,
+                requiredSpaceBytes = 0L,
+                minRamGb = 2,
+                capabilities = "Always ready offline · Instant monthly spend, top categories, comparisons, bills & budget status",
+                availableForDownload = false,
+            ),
+            ModelSpec(
+                id = COMPACT_MODEL_ID,
+                name = "Compact AI (Qwen 2.5 0.5B int8)",
+                fileName = COMPACT_MODEL_FILE_NAME,
+                url = COMPACT_MODEL_URL,
+                sha256 = COMPACT_MODEL_SHA256,
+                downloadSizeMb = COMPACT_MODEL_SIZE_MB,
+                downloadSizeBytes = COMPACT_MODEL_SIZE_BYTES,
+                requiredSpaceMb = 1235L,
+                requiredSpaceBytes = COMPACT_REQUIRED_SPACE_BYTES,
+                minRamGb = 4,
+                capabilities = "Best for low-end devices · Fast on-device chat, routing & simple finance questions",
+                availableForDownload = true,
+            ),
+            ModelSpec(
+                id = FULL_MODEL_ID,
+                name = "Full On-Device AI (Qwen 2.5 1.5B)",
+                fileName = MODEL_FILE_NAME,
+                url = MODEL_URL,
+                sha256 = MODEL_SHA256,
+                downloadSizeMb = MODEL_SIZE_MB,
+                downloadSizeBytes = MODEL_SIZE_BYTES,
+                requiredSpaceMb = 3048L,
+                requiredSpaceBytes = REQUIRED_SPACE_BYTES,
+                minRamGb = 6,
+                capabilities = "Full multi-turn chat · Tool calling · Add/edit/delete transactions · Hinglish & complex questions",
+                availableForDownload = true,
+            ),
+        )
+
+        val DOWNLOADABLE_MODELS: List<ModelSpec> = MODEL_CATALOG.filter { it.availableForDownload }
+
+        fun specById(id: String?): ModelSpec =
+            DOWNLOADABLE_MODELS.firstOrNull { it.id == id } ?: DOWNLOADABLE_MODELS.last()
     }
 
     /**

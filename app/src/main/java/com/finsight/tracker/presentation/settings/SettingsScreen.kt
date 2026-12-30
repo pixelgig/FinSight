@@ -361,6 +361,79 @@ fun SettingsScreen(
                 )
             }
 
+            // Solo developer info & UPI sponsor card
+            SettingsGroupHeader("Support the solo developer")
+            Surface(
+                shape = MaterialTheme.shapes.large,
+                color = MaterialTheme.colorScheme.secondaryContainer,
+                border = BorderStroke(
+                    Dimensions.Component.hairline,
+                    MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
+                ),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = Dimensions.Padding.content)
+            ) {
+                val clipboard = androidx.compose.ui.platform.LocalClipboardManager.current
+                val upiId = "mindyourown@goaxb"
+                Column(
+                    modifier = Modifier.padding(Spacing.md),
+                    verticalArrangement = Arrangement.spacedBy(Spacing.sm)
+                ) {
+                    Text(
+                        text = "Built solo — no ads, no paywalls, no tracking",
+                        style = MaterialTheme.typography.titleSmall,
+                        color = MaterialTheme.colorScheme.onSecondaryContainer
+                    )
+                    Text(
+                        text = "FinSight is crafted late at night by one independent developer who got tired of subscription walls and invasive finance apps. Every coffee-sized UPI tip keeps this app free, private, and improving for everyone. Thank you for being here.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.85f)
+                    )
+                    Text(
+                        text = "UPI: $upiId",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(Spacing.sm)
+                    ) {
+                        Button(
+                            onClick = {
+                                val uri = Uri.parse("upi://pay?pa=$upiId&pn=FinSight%20Solo%20Dev&cu=INR")
+                                runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, uri)) }
+                                    .onFailure {
+                                        android.widget.Toast.makeText(
+                                            context,
+                                            "No UPI app found — UPI ID copied!",
+                                            android.widget.Toast.LENGTH_SHORT
+                                        ).show()
+                                        clipboard.setText(androidx.compose.ui.text.AnnotatedString(upiId))
+                                    }
+                            },
+                            modifier = Modifier.weight(1f),
+                            shapes = ButtonDefaults.shapes()
+                        ) {
+                            Text("Sponsor via UPI")
+                        }
+                        OutlinedButton(
+                            onClick = {
+                                clipboard.setText(androidx.compose.ui.text.AnnotatedString(upiId))
+                                android.widget.Toast.makeText(
+                                    context,
+                                    "UPI ID copied: $upiId",
+                                    android.widget.Toast.LENGTH_SHORT
+                                ).show()
+                            },
+                            shapes = ButtonDefaults.shapes()
+                        ) {
+                            Text("Copy UPI")
+                        }
+                    }
+                }
+            }
+
             // App Version
             Text(
                 text = stringResource(R.string.settings_app_version, com.finsight.tracker.BuildConfig.VERSION_NAME),

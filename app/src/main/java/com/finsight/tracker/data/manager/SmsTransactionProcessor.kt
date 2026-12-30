@@ -28,6 +28,7 @@ import com.finsight.tracker.data.notification.BankNotificationConfig
 import com.finsight.tracker.data.preferences.BankAccountMergeStore
 import com.finsight.tracker.data.preferences.IgnoredAccountsStore
 import com.finsight.tracker.data.preferences.ScanPreferences
+import com.finsight.tracker.data.preferences.UserPreferencesRepository
 import com.finsight.tracker.data.repository.AccountBalanceRepository
 import com.finsight.tracker.data.repository.CardRepository
 import com.finsight.tracker.data.repository.MerchantMappingRepository
@@ -76,7 +77,8 @@ class SmsTransactionProcessor @Inject constructor(
     private val scanPreferences: ScanPreferences,
     private val transactionEvents: TransactionEvents,
     private val smsTransferLinker: SmsTransferLinker,
-    private val cardBillMatcher: CardBillMatcher
+    private val cardBillMatcher: CardBillMatcher,
+    private val userPreferencesRepository: UserPreferencesRepository
 ) {
     private val bankAccountMerges = BankAccountMergeStore(appContext)
     companion object {
@@ -247,7 +249,11 @@ class SmsTransactionProcessor @Inject constructor(
                 Log.d(TAG, "Found custom category mapping: ${entity.merchantName} -> $customCategory")
                 entity.copy(category = customCategory)
             } else {
-                entity
+                val userName = runCatching {
+                    userPreferencesRepository.userPreferences.first().userName
+                        .takeUnless { it.equals(com.finsight.tracker.data.preferences.DEFAULT_USER_NAME, ignoreCase = true) }
+                }.getOrNull()
+                SelfTransferMatcher.applyIfSelfTransfer(entity, userName, smsBody)
             }
             // Before the rules, so a user rule still has the last word.
             val entityWithMapping = if (scanPreferences.atmCashToWallet.first()) {
@@ -373,6 +379,14 @@ class SmsTransactionProcessor @Inject constructor(
                 } catch (e: Exception) {
                     if (e is CancellationException) throw e
                     Log.w(TAG, "Transfer link failed for $rowId: ${e.message}")
+                }
+
+                // Auto-pair opposite-direction same-amount debit + credit within 60 min as Self Transfer.
+                try {
+                    autoPairSameAmountSelfTransfer(rowId, finalEntity)
+                } catch (e: Exception) {
+                    if (e is CancellationException) throw e
+                    Log.w(TAG, "Same-amount self-transfer pairing failed for $rowId: ${e.message}")
                 }
 
                 // The debit a card's earlier "payment received" was waiting for (#1888)? Before the
@@ -604,5 +618,69 @@ class SmsTransactionProcessor @Inject constructor(
         // Apart from the save: a notification that fails mustn't report the SMS as failed.
         runCatching { moneyAlerts.showLowBalance(saved) }
             .onFailure { Log.e(TAG, "Low-balance alert failed", it) }
+    }
+
+    /**
+     * Automatically pairs an opposite-direction EXPENSE ↔ INCOME transaction with the exact
+     * same amount and currency within ±60 minutes as a Self Transfer (shared transferPairId,
+     * category "Self Transfer"). Users can still edit or unlink either row anytime.
+     */
+    private suspend fun autoPairSameAmountSelfTransfer(rowId: Long, saved: TransactionEntity) {
+        val current = database.transactionDao().getTransactionById(rowId) ?: return
+        if (current.isDeleted || current.transferPairId != null) return
+        val oppositeType = when (current.transactionType) {
+            TransactionType.EXPENSE -> TransactionType.INCOME
+            TransactionType.INCOME -> TransactionType.EXPENSE
+            else -> return
+        }
+
+        val from = current.dateTime.minusMinutes(60)
+        val to = current.dateTime.plusMinutes(60)
+        val candidate = database.transactionDao()
+            .getTransactionsBetweenDatesList(from, to)
+            .firstOrNull { other ->
+                other.id != rowId &&
+                    !other.isDeleted &&
+                    other.transferPairId == null &&
+                    other.transactionType == oppositeType &&
+                    other.currency.equals(current.currency, ignoreCase = true) &&
+                    other.amount.compareTo(current.amount) == 0 &&
+                    // Different account/bank pair avoids treating a merchant refund on the same card as a self transfer.
+                    (other.accountNumber != current.accountNumber || other.bankName != current.bankName)
+            } ?: return
+
+        val pairId = java.util.UUID.randomUUID().toString()
+        val category = com.finsight.tracker.data.database.entity.BuiltinCategoryNames.current(
+            SelfTransferMatcher.CATEGORY_KEY
+        )
+        val source = if (current.transactionType == TransactionType.EXPENSE) current else candidate
+        val dest = if (current.transactionType == TransactionType.INCOME) current else candidate
+        val now = LocalDateTime.now()
+
+        database.transactionDao().updateTransaction(
+            source.copy(
+                transactionType = TransactionType.TRANSFER,
+                category = category,
+                fromAccount = source.fromAccount ?: source.accountNumber,
+                fromBankName = source.fromBankName ?: source.bankName,
+                toAccount = dest.toAccount ?: dest.accountNumber,
+                toBankName = dest.toBankName ?: dest.bankName,
+                transferPairId = pairId,
+                updatedAt = now
+            )
+        )
+        database.transactionDao().updateTransaction(
+            dest.copy(
+                transactionType = TransactionType.TRANSFER,
+                category = category,
+                fromAccount = source.fromAccount ?: source.accountNumber,
+                fromBankName = source.fromBankName ?: source.bankName,
+                toAccount = dest.toAccount ?: dest.accountNumber,
+                toBankName = dest.toBankName ?: dest.bankName,
+                transferPairId = pairId,
+                updatedAt = now
+            )
+        )
+        Log.d(TAG, "Auto-paired same-amount self transfer: ${source.id} <-> ${dest.id} (${saved.amount} ${saved.currency})")
     }
 }

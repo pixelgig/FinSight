@@ -24,23 +24,43 @@ class ModelRepository @Inject constructor(
     private val _modelState = MutableStateFlow(ModelState.LOADING)
     val modelState: Flow<ModelState> = _modelState.asStateFlow()
 
-    fun getModelFile(): File {
-        val file = File(context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), Constants.ModelDownload.MODEL_FILE_NAME)
+    private fun activeModelMarkerFile(): File =
+        File(context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), "active_model_id.txt")
+
+    fun getActiveModelSpec(): Constants.ModelDownload.ModelSpec {
+        val dir = context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS)
+        val savedId = runCatching { activeModelMarkerFile().takeIf { it.exists() }?.readText()?.trim() }.getOrNull()
+        if (savedId != null) return Constants.ModelDownload.specById(savedId)
+        // Auto-detect whichever downloaded model exists on disk.
+        val found = Constants.ModelDownload.DOWNLOADABLE_MODELS.firstOrNull { spec ->
+            File(dir, spec.fileName).exists()
+        }
+        return found ?: Constants.ModelDownload.specById(Constants.ModelDownload.COMPACT_MODEL_ID)
+    }
+
+    fun setActiveModelSpec(spec: Constants.ModelDownload.ModelSpec) {
+        runCatching {
+            activeModelMarkerFile().parentFile?.mkdirs()
+            activeModelMarkerFile().writeText(spec.id)
+        }
+    }
+
+    fun getModelFile(spec: Constants.ModelDownload.ModelSpec = getActiveModelSpec()): File {
+        val file = File(context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), spec.fileName)
         Log.d("ModelRepository", "Model file path: ${file.absolutePath}")
         return file
     }
     
     fun isModelDownloaded(): Boolean {
-        val modelFile = getModelFile()
+        val spec = getActiveModelSpec()
+        val modelFile = getModelFile(spec)
         val exists = modelFile.exists()
         val size = if (exists) modelFile.length() else 0
-        val expectedSize = Constants.ModelDownload.MODEL_SIZE_BYTES
-        // Allow 5% variance in file size as download sizes can vary
-        // But also accept any file over 2GB as models can vary in size
-        val minSize = minOf((expectedSize * 0.95).toLong(), 2L * 1024L * 1024L * 1024L) // 95% of expected or 2GB minimum
+        val expectedSize = spec.downloadSizeBytes
+        val minSize = (expectedSize * 0.95).toLong()
         val isDownloaded = exists && size >= minSize
         
-        Log.d("ModelRepository", "Checking model: exists=$exists, size=$size bytes (${size/1024/1024}MB), expectedSize=$expectedSize, minSize=$minSize, isDownloaded=$isDownloaded")
+        Log.d("ModelRepository", "Checking model (${spec.id}): exists=$exists, size=$size bytes (${size/1024/1024}MB), expectedSize=$expectedSize, minSize=$minSize, isDownloaded=$isDownloaded")
         return isDownloaded
     }
     
@@ -58,13 +78,14 @@ class ModelRepository @Inject constructor(
      * intentionally disabled, logged).
      */
     suspend fun verifyModelIntegrity(): Boolean = withContext(Dispatchers.IO) {
-        val expected = Constants.ModelDownload.MODEL_SHA256.trim().lowercase()
+        val spec = getActiveModelSpec()
+        val expected = spec.sha256.trim().lowercase()
         if (expected.isEmpty()) {
             Log.w(TAG, "MODEL_SHA256 is blank — model integrity verification is DISABLED")
             return@withContext true
         }
 
-        val file = getModelFile()
+        val file = getModelFile(spec)
         if (!file.exists()) {
             Log.w(TAG, "verifyModelIntegrity: model file missing")
             clearVerifiedMarker()
@@ -102,8 +123,8 @@ class ModelRepository @Inject constructor(
         return digest.digest().joinToString("") { "%02x".format(it) }
     }
 
-    private fun verifiedMarkerFile(): File =
-        File(getModelFile().parentFile, Constants.ModelDownload.MODEL_FILE_NAME + ".verified")
+    private fun verifiedMarkerFile(spec: Constants.ModelDownload.ModelSpec = getActiveModelSpec()): File =
+        File(getModelFile(spec).parentFile, spec.fileName + ".verified")
 
     private fun writeVerifiedMarker(hash: String) {
         try {
@@ -129,9 +150,10 @@ class ModelRepository @Inject constructor(
      */
     fun isModelVerified(): Boolean {
         if (!isModelDownloaded()) return false
-        val expected = Constants.ModelDownload.MODEL_SHA256.trim().lowercase()
+        val spec = getActiveModelSpec()
+        val expected = spec.sha256.trim().lowercase()
         if (expected.isEmpty()) return true // verification disabled → any downloaded file counts
-        val marker = verifiedMarkerFile()
+        val marker = verifiedMarkerFile(spec)
         return try {
             marker.exists() && marker.readText().trim().lowercase() == expected
         } catch (e: Exception) {

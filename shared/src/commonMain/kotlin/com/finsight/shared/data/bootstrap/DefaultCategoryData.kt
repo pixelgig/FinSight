@@ -30,6 +30,7 @@ object DefaultCategoryData {
         CategorySeed("Insurance",          "#0066CC", false),
         CategorySeed("Banking",            "#004C8F", false),
         CategorySeed("Investments",        "#00D09C", false),
+        CategorySeed("Self Transfer",      "#3B82F6", false),
         CategorySeed("Others",             "#757575", false),
         CategorySeed("Salary",             "#4CAF50", true),
         CategorySeed("Freelance",          "#1E88E5", true),

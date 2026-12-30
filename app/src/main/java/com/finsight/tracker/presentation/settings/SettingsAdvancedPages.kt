@@ -23,7 +23,6 @@ import androidx.navigation3.runtime.NavKey
 import com.finsight.tracker.R
 import com.finsight.tracker.core.Constants
 import com.finsight.tracker.navigation.AiAccess
-import com.finsight.tracker.navigation.MascotPlayground
 import com.finsight.tracker.navigation.Webhooks
 import com.finsight.tracker.presentation.paywall.UpgradeSheet
 import com.finsight.tracker.ui.animations.pwCollapse
@@ -298,17 +297,8 @@ internal fun DeveloperPage(
             subtitle = stringResource(R.string.settings_developer_mode_subtitle),
             checked = isDeveloperModeEnabled,
             onCheckedChange = { settingsViewModel.toggleDeveloperMode(it) },
-            position = if (isDeveloperModeEnabled) ListItemPosition.Middle else ListItemPosition.Bottom
+            position = ListItemPosition.Bottom
         )
-        if (isDeveloperModeEnabled) {
-            SettingsNavItem(
-                icon = Icons.Default.EmojiEmotions,
-                title = stringResource(R.string.mascot_playground_title),
-                subtitle = stringResource(R.string.mascot_playground_subtitle),
-                onClick = { onNavigate(MascotPlayground) },
-                position = ListItemPosition.Bottom
-            )
-        }
     }
 
     if (showUpgradeSheet) {

@@ -61,7 +61,6 @@ import com.finsight.tracker.presentation.plan.PlanTabHost
 import com.finsight.tracker.presentation.settings.AppearanceScreen
 import com.finsight.tracker.presentation.settings.ConscienceScreen
 import com.finsight.tracker.presentation.settings.FAQScreen
-import com.finsight.tracker.presentation.settings.MascotPlaygroundScreen
 import com.finsight.tracker.presentation.settings.SettingsScreen
 import com.finsight.tracker.presentation.settings.SettingsSectionScreen
 import com.finsight.tracker.presentation.statement.ImportStatementScreen
@@ -707,10 +706,6 @@ fun MainScreen(
             ConscienceScreen(onNavigateBack = { backFrom(tab, key) })
         }
 
-        entry<MascotPlayground> { key ->
-            MascotPlaygroundScreen(onNavigateBack = { backFrom(tab, key) })
-        }
-
         entry<Appearance> { key ->
             AppearanceScreen(
                 onNavigateBack = {
@@ -848,8 +843,7 @@ fun MainScreen(
             if (!themeState.isLoading) {
                 // Step aside while typing (Transactions search, Chat) rather
                 // than sit under the keyboard with the docked action.
-                // The mascot playground keeps it up too: its reactions play on the real tab.
-                val barVisible = (onTabScreen || topKey == MascotPlayground) && !WindowInsets.isImeVisible && !hideNavBar.value
+                val barVisible = onTabScreen && !WindowInsets.isImeVisible && !hideNavBar.value
                 // The ViewModel hears saves and moments even while a pushed screen covers
                 // the tabs, and holds one made there until the bar is back and past its
                 // entrance. A hidden Chat tab shows nothing and doesn't follow the scan.

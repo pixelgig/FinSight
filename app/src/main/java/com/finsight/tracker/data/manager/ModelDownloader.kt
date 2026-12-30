@@ -65,19 +65,20 @@ class ModelDownloader @Inject constructor(
     private var job: Job? = null
     val isRunning: Boolean get() = job?.isActive == true
 
-    private fun partFile() = File(modelRepository.getModelFile().path + PART_SUFFIX)
+    private fun partFile(spec: Constants.ModelDownload.ModelSpec = modelRepository.getActiveModelSpec()) =
+        File(modelRepository.getModelFile(spec).path + PART_SUFFIX)
 
     /**
-     * Starts, or continues from the `.part` file. A no-op while already running.
-     * After a cancel, the new download waits for the old one to finish unwinding
-     * (it deletes its `.part` on the way out), so the two never share the file.
+     * Starts, or continues from the `.part` file for [spec] (defaults to active model).
+     * A no-op while already running.
      */
-    fun start() {
+    fun start(spec: Constants.ModelDownload.ModelSpec = modelRepository.getActiveModelSpec()) {
         if (isRunning) return
+        modelRepository.setActiveModelSpec(spec)
         val previous = job
         job = scope.launch(Dispatchers.IO) {
             previous?.join()
-            download()
+            download(spec)
         }
     }
 
@@ -116,18 +117,18 @@ class ModelDownloader @Inject constructor(
         modelRepository.updateModelState(ModelState.NOT_DOWNLOADED)
     }
 
-    private suspend fun download() {
-        val part = partFile()
+    private suspend fun download(spec: Constants.ModelDownload.ModelSpec) {
+        val part = partFile(spec)
         try {
-            if (!hasSpaceFor(part)) {
+            if (!hasSpaceFor(part, spec)) {
                 fail(Failure.NO_SPACE)
                 return
             }
             modelRepository.updateModelState(ModelState.DOWNLOADING)
-            _progress.value = Progress(downloadedBytes = part.length())
+            _progress.value = Progress(downloadedBytes = part.length(), totalBytes = spec.downloadSizeBytes)
             val fetch = ResumableFetch(
-                url = Constants.ModelDownload.MODEL_URL,
-                expectedBytes = Constants.ModelDownload.MODEL_SIZE_BYTES,
+                url = spec.url,
+                expectedBytes = spec.downloadSizeBytes,
                 onProgress = { downloaded, total -> _progress.value = Progress(downloaded, total) },
             )
 
@@ -143,6 +144,10 @@ class ModelDownloader @Inject constructor(
                     break
                 } catch (e: DiskFullException) {
                     fail(Failure.NO_SPACE)
+                    return
+                } catch (e: SecurityException) {
+                    Log.e(TAG, "Network access denied while downloading model", e)
+                    fail(Failure.NETWORK)
                     return
                 } catch (e: IOException) {
                     // Progress since the last failure earns a fresh set of retries.
@@ -174,10 +179,10 @@ class ModelDownloader @Inject constructor(
     }
 
     /** Room for what's still to come, with the same 2× headroom a fresh download needs. */
-    private fun hasSpaceFor(part: File): Boolean {
+    private fun hasSpaceFor(part: File, spec: Constants.ModelDownload.ModelSpec): Boolean {
         val dir = part.parentFile ?: return true
         dir.mkdirs()
-        return dir.usableSpace >= Constants.ModelDownload.REQUIRED_SPACE_BYTES - part.length()
+        return dir.usableSpace >= spec.requiredSpaceBytes - part.length()
     }
 
     private fun isRoaming(): Boolean {

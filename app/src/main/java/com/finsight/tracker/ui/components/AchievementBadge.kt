@@ -7,6 +7,7 @@ import androidx.compose.material.icons.automirrored.filled.ReceiptLong
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -63,8 +64,8 @@ fun AchievementBadge(
     modifier: Modifier = Modifier,
     maxTier: Int = id?.thresholds?.size ?: 1,
     progress: Float = 0f,
-    lockedColor: Color = Color(0xFF2A303A),
-    lockedContent: Color = Color(0xFF8D99AA),
+    lockedColor: Color = MaterialTheme.colorScheme.surfaceContainerHighest,
+    lockedContent: Color = MaterialTheme.colorScheme.onSurfaceVariant,
 ) {
     val art = badgeArt(id)
     val painter = rememberVectorPainter(art.icon)

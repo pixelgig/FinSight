@@ -390,7 +390,7 @@ private fun ThemePicker(
     }
 }
 
-/** A phone-shaped sketch of the app (top bar, balance card, two rows, nav bar) painted in [scheme]. */
+/** A phone-shaped sketch of FinSight (top bar, rounded hero card, two rows, floating pill dock) painted in [scheme]. */
 @Composable
 private fun ThemePreviewCard(
     scheme: ColorScheme,
@@ -400,13 +400,14 @@ private fun ThemePreviewCard(
 ) {
     MaterialTheme(colorScheme = scheme) {
         val colors = MaterialTheme.colorScheme
-        val pill = MaterialTheme.shapes.small
+        val pill = CircleShape
+        val heroShape = RoundedCornerShape(Dimensions.CornerRadius.medium)
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .aspectRatio(9f / 16f)
                 .border(
-                    width = Spacing.xs,
+                    width = if (selected) Spacing.xs else Dimensions.Component.hairline,
                     color = if (selected) colors.primary else colors.outlineVariant,
                     shape = RoundedCornerShape(Dimensions.CornerRadius.large)
                 )
@@ -424,12 +425,17 @@ private fun ThemePreviewCard(
             ) {
                 Box(
                     modifier = Modifier
-                        .fillMaxHeight(0.8f)
-                        .weight(0.7f)
-                        .padding(end = Spacing.xs)
-                        .background(colors.onSurface, pill)
+                        .size(Dimensions.Icon.tiny)
+                        .background(colors.primary, CircleShape)
                 )
-                Box(modifier = Modifier.weight(0.3f), contentAlignment = Alignment.CenterEnd) {
+                Spacer(modifier = Modifier.width(Spacing.xs))
+                Box(
+                    modifier = Modifier
+                        .height(Spacing.sm)
+                        .weight(0.6f)
+                        .background(colors.onSurface.copy(alpha = 0.85f), pill)
+                )
+                Box(modifier = Modifier.weight(0.4f), contentAlignment = Alignment.CenterEnd) {
                     if (selected) {
                         Icon(
                             imageVector = Icons.Default.CheckCircle,
@@ -440,29 +446,35 @@ private fun ThemePreviewCard(
                 }
             }
 
-            // Balance card with secondary/tertiary chips
+            // Rounded FinSight hero balance card with hairline border
             Column(
                 modifier = Modifier
                     .padding(horizontal = Spacing.sm, vertical = Spacing.xxs)
                     .fillMaxWidth()
-                    .background(colors.primaryContainer, pill)
+                    .background(colors.primaryContainer, heroShape)
+                    .border(Dimensions.Component.hairline, colors.outlineVariant.copy(alpha = 0.45f), heroShape)
                     .padding(Spacing.sm),
                 verticalArrangement = Arrangement.spacedBy(Spacing.sm)
             ) {
                 Box(
                     modifier = Modifier
-                        .fillMaxWidth(0.6f)
+                        .fillMaxWidth(0.65f)
                         .height(Spacing.sm)
                         .background(colors.onPrimaryContainer, pill)
                 )
-                Row(modifier = Modifier.size(width = Dimensions.Icon.medium, height = Dimensions.Icon.tiny).clip(RoundedCornerShape(Dimensions.CornerRadius.small))) {
-                    Box(modifier = Modifier.fillMaxHeight().weight(1f).background(colors.tertiary))
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth(0.5f)
+                        .height(Dimensions.Icon.tiny)
+                        .clip(pill)
+                ) {
+                    Box(modifier = Modifier.fillMaxHeight().weight(1f).background(colors.primary))
                     Box(modifier = Modifier.fillMaxHeight().weight(1f).background(colors.secondary))
                 }
             }
 
             // Two transaction rows
-            listOf(colors.secondary, colors.tertiary).forEach { dot ->
+            listOf(colors.secondaryContainer, colors.tertiaryContainer).forEach { dot ->
                 Row(
                     modifier = Modifier.padding(start = Spacing.sm, end = Spacing.sm, top = Spacing.sm),
                     verticalAlignment = Alignment.CenterVertically
@@ -471,7 +483,7 @@ private fun ThemePreviewCard(
                     Box(
                         modifier = Modifier
                             .padding(start = Spacing.sm)
-                            .alpha(0.6f)
+                            .alpha(0.55f)
                             .height(Spacing.sm)
                             .weight(1f)
                             .background(colors.onSurface, pill)
@@ -479,32 +491,34 @@ private fun ThemePreviewCard(
                 }
             }
 
-            // Bottom bar
-            Box(modifier = Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.BottomCenter) {
+            // Floating glass-style pill dock
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+                    .padding(horizontal = Spacing.xs, vertical = Spacing.sm),
+                contentAlignment = Alignment.BottomCenter
+            ) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(Spacing.xl)
-                        .background(colors.surfaceContainer)
-                        .padding(horizontal = Spacing.sm),
-                    verticalAlignment = Alignment.CenterVertically
+                        .height(Spacing.lg)
+                        .background(colors.surfaceContainerHigh, pill)
+                        .border(Dimensions.Component.hairline, colors.outlineVariant.copy(alpha = 0.5f), pill)
+                        .padding(horizontal = Spacing.xs),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    Box(modifier = Modifier.size(Dimensions.Icon.small).background(colors.primary, CircleShape))
-                    Box(
-                        modifier = Modifier
-                            .padding(start = Spacing.sm)
-                            .alpha(0.6f)
-                            .height(Dimensions.Icon.small)
-                            .weight(1f)
-                            .background(colors.onSurface, pill)
-                    )
+                    Box(modifier = Modifier.size(width = Spacing.md, height = Dimensions.Icon.tiny).background(colors.primary, pill))
+                    Box(modifier = Modifier.size(Dimensions.Icon.tiny).background(colors.onSurfaceVariant.copy(alpha = 0.4f), CircleShape))
+                    Box(modifier = Modifier.size(Dimensions.Icon.tiny).background(colors.onSurfaceVariant.copy(alpha = 0.4f), CircleShape))
                 }
             }
         }
     }
 }
 
-// --- Accent swatches for the Default (Rosé Pine) theme ---
+// --- Accent swatches for the Branded theme ---
 
 @Composable
 private fun AccentPicker(
