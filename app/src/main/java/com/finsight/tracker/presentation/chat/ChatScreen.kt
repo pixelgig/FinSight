@@ -4,6 +4,7 @@ import androidx.compose.animation.*
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
@@ -13,6 +14,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -40,6 +42,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.finsight.tracker.R
@@ -1054,13 +1057,25 @@ private fun ChatHero(happy: Boolean, typedLength: Int, modifier: Modifier = Modi
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Spacing.smd)
     ) {
-        Mascot(
-            size = Dimensions.Component.chatHeroMascot,
-            mood = if (happy) MascotMood.Happy else MascotMood.Calm,
-            look = if (typedLength > 0) typingGaze(typedLength) else null,
-            interactive = true,
-            alive = true
-        )
+        val heroShape = RoundedCornerShape(36.dp)
+        Box(
+            modifier = Modifier
+                .size(Dimensions.Component.chatHeroMascot + Spacing.lg)
+                .clip(heroShape)
+                .background(MaterialTheme.colorScheme.primaryContainer)
+                .border(Dimensions.Component.hairline, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f), heroShape),
+            contentAlignment = Alignment.Center
+        ) {
+            Mascot(
+                size = Dimensions.Component.chatHeroMascot,
+                mood = if (happy) MascotMood.Happy else MascotMood.Calm,
+                look = if (typedLength > 0) typingGaze(typedLength) else null,
+                interactive = true,
+                alive = true,
+                tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                containerColor = MaterialTheme.colorScheme.primaryContainer
+            )
+        }
         PrivacyNote()
     }
 }

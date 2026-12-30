@@ -3,6 +3,7 @@ package com.finsight.tracker.presentation.home
 import androidx.annotation.StringRes
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -130,14 +131,20 @@ private fun RowScope.Shortcut(
                 }
             },
         ) {
+            val tileShape = MaterialTheme.shapes.large
             Box(
                 modifier = Modifier
                     .size(Dimensions.Component.shortcutTile)
-                    .clip(androidx.compose.foundation.shape.RoundedCornerShape(Spacing.md))
-                    .background(MaterialTheme.colorScheme.surfaceContainerLow),
+                    .clip(tileShape)
+                    .background(MaterialTheme.colorScheme.secondaryContainer)
+                    .border(
+                        width = Dimensions.Component.hairline,
+                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
+                        shape = tileShape
+                    ),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(Dimensions.Icon.medium))
+                Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.onSecondaryContainer, modifier = Modifier.size(Dimensions.Icon.medium))
             }
         }
         Text(

@@ -26,14 +26,14 @@ class AppearancePreferenceNamesTest {
     )
 
     @Test
-    fun appFontDefaultIsGoogleSansFlex() = assertEquals(AppFont.GOOGLE_SANS_FLEX, AppFont.DEFAULT)
+    fun appFontDefaultIsSystem() = assertEquals(AppFont.SYSTEM, AppFont.DEFAULT)
 
     @Test
     fun themeStyleNamesAreStable() = assertEquals(
         setOf(
             "BRANDED", "DYNAMIC", "CATPPUCCIN", "GREEN_APPLE", "LAVENDER", "MIDNIGHT_DUSK",
             "NORD", "STRAWBERRY_DAIQUIRI", "TAKO", "TEAL_TURQUOISE", "TIDAL_WAVE",
-            "YIN_YANG", "YOTSUBA", "TOKYO_NIGHT", "MONOCHROME",
+            "YIN_YANG", "YOTSUBA", "TOKYO_NIGHT", "MONOCHROME", "GLASS", "PAPER",
         ),
         ThemeStyle.entries.map { it.name }.toSet(),
     )

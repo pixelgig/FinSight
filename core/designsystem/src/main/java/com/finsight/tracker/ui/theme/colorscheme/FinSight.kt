@@ -1,30 +1,176 @@
 package com.finsight.tracker.ui.theme.colorscheme
 
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
+import com.finsight.tracker.ui.theme.withReadableInk
 
+/**
+ * FinSight Glass: deep navy, mint accents and cool soft neutrals.
+ * The light hero card is navy (primaryContainer) with mint ink, and the dark one
+ * is a lifted navy surface with mint ink, so the home summary reads the same in
+ * both appearances.
+ */
 internal object GlassScheme : BaseColorScheme() {
-    override val lightScheme = TealTurquoiseColorScheme.lightScheme.copy(
-        primary = Color(0xFF006251), onPrimary = Color.White,
-        background = Color(0xFFF1F5FA), surface = Color(0xFFFFFFFF),
-        primaryContainer = Color(0xFF102337), onPrimaryContainer = Color(0xFFDAFFF1),
-        secondaryContainer = Color(0xFFB6F6DF), onSecondaryContainer = Color(0xFF003F35),
-        surfaceContainer = Color(0xFFEDF7F5), surfaceContainerLow = Color(0xFFFFFFFF)
-    )
-    override val darkScheme = TealTurquoiseColorScheme.darkScheme.copy(
-        primary = Color(0xFF76F5BB), background = Color(0xFF071719),
-        surface = Color(0xFF0E2022), primaryContainer = Color(0xFF16534D),
-        onPrimaryContainer = Color(0xFFC5FFF2)
-    )
+    override val lightScheme = lightColorScheme(
+        primary = Color(0xFF0B6B58),
+        onPrimary = Color(0xFFFFFFFF),
+        primaryContainer = Color(0xFF0E2C44),
+        onPrimaryContainer = Color(0xFFE6FFF6),
+        inversePrimary = Color(0xFF6FEBC2),
+        secondary = Color(0xFF157A66),
+        onSecondary = Color(0xFFFFFFFF),
+        secondaryContainer = Color(0xFFC9F3E4),
+        onSecondaryContainer = Color(0xFF043B2F),
+        tertiary = Color(0xFF2C6E9B),
+        onTertiary = Color(0xFFFFFFFF),
+        tertiaryContainer = Color(0xFFD3E8FB),
+        onTertiaryContainer = Color(0xFF062B42),
+        background = Color(0xFFF1F5FA),
+        onBackground = Color(0xFF0B1B2B),
+        surface = Color(0xFFFFFFFF),
+        onSurface = Color(0xFF0B1B2B),
+        surfaceVariant = Color(0xFFE6EFF6),
+        onSurfaceVariant = Color(0xFF44576A),
+        surfaceTint = Color(0xFF0B6B58),
+        inverseSurface = Color(0xFF102337),
+        inverseOnSurface = Color(0xFFEAF4FB),
+        error = Color(0xFFBA1A1A),
+        onError = Color(0xFFFFFFFF),
+        errorContainer = Color(0xFFFFDAD6),
+        onErrorContainer = Color(0xFF410002),
+        outline = Color(0xFF6C8195),
+        outlineVariant = Color(0xFFC4D3E0),
+        scrim = Color(0xFF000000),
+        surfaceBright = Color(0xFFFFFFFF),
+        surfaceDim = Color(0xFFDFE9F1),
+        surfaceContainerLowest = Color(0xFFFFFFFF),
+        surfaceContainerLow = Color(0xFFFBFDFF),
+        surfaceContainer = Color(0xFFEEF4F9),
+        surfaceContainerHigh = Color(0xFFE5EEF5),
+        surfaceContainerHighest = Color(0xFFD9E5EF),
+    ).withReadableInk()
+
+    override val darkScheme = darkColorScheme(
+        primary = Color(0xFF6FEBC2),
+        onPrimary = Color(0xFF00382A),
+        primaryContainer = Color(0xFF0F344C),
+        onPrimaryContainer = Color(0xFFDFF7FF),
+        inversePrimary = Color(0xFF0B6B58),
+        secondary = Color(0xFF5AD8B1),
+        onSecondary = Color(0xFF00382A),
+        secondaryContainer = Color(0xFF143F3A),
+        onSecondaryContainer = Color(0xFFB8FAE5),
+        tertiary = Color(0xFF8CC9F0),
+        onTertiary = Color(0xFF00344F),
+        tertiaryContainer = Color(0xFF143A52),
+        onTertiaryContainer = Color(0xFFD6EEFF),
+        background = Color(0xFF06111D),
+        onBackground = Color(0xFFE2EDF5),
+        surface = Color(0xFF0B1A29),
+        onSurface = Color(0xFFE2EDF5),
+        surfaceVariant = Color(0xFF122638),
+        onSurfaceVariant = Color(0xFFA8BCCD),
+        surfaceTint = Color(0xFF6FEBC2),
+        inverseSurface = Color(0xFFE2EDF5),
+        inverseOnSurface = Color(0xFF0A1826),
+        error = Color(0xFFFFB4AB),
+        onError = Color(0xFF690005),
+        errorContainer = Color(0xFF93000A),
+        onErrorContainer = Color(0xFFFFDAD6),
+        outline = Color(0xFF7F97AB),
+        outlineVariant = Color(0xFF2A4257),
+        scrim = Color(0xFF000000),
+        surfaceBright = Color(0xFF1D3A52),
+        surfaceDim = Color(0xFF050E18),
+        surfaceContainerLowest = Color(0xFF050E18),
+        surfaceContainerLow = Color(0xFF0A1826),
+        surfaceContainer = Color(0xFF0F2132),
+        surfaceContainerHigh = Color(0xFF152B3F),
+        surfaceContainerHighest = Color(0xFF1C374E),
+    ).withReadableInk()
 }
 
+/**
+ * FinSight Paper: the same navy and mint on warm, paper-like neutrals, with a
+ * deep teal hero card that keeps its contrast in both light and dark.
+ */
 internal object PaperScheme : BaseColorScheme() {
-    override val lightScheme = GlassScheme.lightScheme.copy(
-        background = Color(0xFFFAF7F2), surface = Color(0xFFFFFCF8),
-        surfaceContainer = Color(0xFFF4F0EA), surfaceContainerLow = Color.White,
-        primaryContainer = Color(0xFFE3F4E9), onPrimaryContainer = Color(0xFF123D34), secondaryContainer = Color(0xFFE2EEE7)
-    )
-    override val darkScheme = GlassScheme.darkScheme.copy(
-        background = Color(0xFF171613), surface = Color(0xFF211F1C),
-        primaryContainer = Color(0xFF253E35), surfaceContainer = Color(0xFF292723)
-    )
+    override val lightScheme = lightColorScheme(
+        primary = Color(0xFF0B6B58),
+        onPrimary = Color(0xFFFFFFFF),
+        primaryContainer = Color(0xFF123A36),
+        onPrimaryContainer = Color(0xFFE2FFF4),
+        inversePrimary = Color(0xFF7FE9C4),
+        secondary = Color(0xFF157A66),
+        onSecondary = Color(0xFFFFFFFF),
+        secondaryContainer = Color(0xFFD9EFE4),
+        onSecondaryContainer = Color(0xFF0E3A30),
+        tertiary = Color(0xFF2C6E9B),
+        onTertiary = Color(0xFFFFFFFF),
+        tertiaryContainer = Color(0xFFE1EEF8),
+        onTertiaryContainer = Color(0xFF0A2A3F),
+        background = Color(0xFFF8F5EF),
+        onBackground = Color(0xFF141D26),
+        surface = Color(0xFFFFFDF9),
+        onSurface = Color(0xFF141D26),
+        surfaceVariant = Color(0xFFEFE9DF),
+        onSurfaceVariant = Color(0xFF564F44),
+        surfaceTint = Color(0xFF0B6B58),
+        inverseSurface = Color(0xFF1B2A38),
+        inverseOnSurface = Color(0xFFF8F5EF),
+        error = Color(0xFFBA1A1A),
+        onError = Color(0xFFFFFFFF),
+        errorContainer = Color(0xFFFFDAD6),
+        onErrorContainer = Color(0xFF410002),
+        outline = Color(0xFF7C7368),
+        outlineVariant = Color(0xFFD6CEC2),
+        scrim = Color(0xFF000000),
+        surfaceBright = Color(0xFFFFFDF9),
+        surfaceDim = Color(0xFFE9E3D9),
+        surfaceContainerLowest = Color(0xFFFFFFFF),
+        surfaceContainerLow = Color(0xFFFFFCF7),
+        surfaceContainer = Color(0xFFF6F1E9),
+        surfaceContainerHigh = Color(0xFFEFE9DF),
+        surfaceContainerHighest = Color(0xFFE7DFD3),
+    ).withReadableInk()
+
+    override val darkScheme = darkColorScheme(
+        primary = Color(0xFF77E3BC),
+        onPrimary = Color(0xFF00382B),
+        primaryContainer = Color(0xFF123C33),
+        onPrimaryContainer = Color(0xFFDEFFF2),
+        inversePrimary = Color(0xFF0B6B58),
+        secondary = Color(0xFF7FD4B8),
+        onSecondary = Color(0xFF00382B),
+        secondaryContainer = Color(0xFF1C453C),
+        onSecondaryContainer = Color(0xFFC3F5E4),
+        tertiary = Color(0xFF93C7E8),
+        onTertiary = Color(0xFF00344F),
+        tertiaryContainer = Color(0xFF143647),
+        onTertiaryContainer = Color(0xFFD5ECFA),
+        background = Color(0xFF16140F),
+        onBackground = Color(0xFFF0E9DD),
+        surface = Color(0xFF1E1B15),
+        onSurface = Color(0xFFF0E9DD),
+        surfaceVariant = Color(0xFF2A261E),
+        onSurfaceVariant = Color(0xFFCFC5B6),
+        surfaceTint = Color(0xFF77E3BC),
+        inverseSurface = Color(0xFFF0E9DD),
+        inverseOnSurface = Color(0xFF231F19),
+        error = Color(0xFFFFB4AB),
+        onError = Color(0xFF690005),
+        errorContainer = Color(0xFF93000A),
+        onErrorContainer = Color(0xFFFFDAD6),
+        outline = Color(0xFF978E80),
+        outlineVariant = Color(0xFF3D372E),
+        scrim = Color(0xFF000000),
+        surfaceBright = Color(0xFF3A342B),
+        surfaceDim = Color(0xFF100E0A),
+        surfaceContainerLowest = Color(0xFF100E0A),
+        surfaceContainerLow = Color(0xFF1B1812),
+        surfaceContainer = Color(0xFF24201A),
+        surfaceContainerHigh = Color(0xFF2D2820),
+        surfaceContainerHighest = Color(0xFF383229),
+    ).withReadableInk()
 }

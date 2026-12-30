@@ -224,7 +224,7 @@
     <!-- ══ Onboarding ══ -->
     <string name="onboarding_logo_cd">FinSight</string>
     <string name="onboarding_welcome_title">Welcome to FinSight</string>
-    <string name="onboarding_welcome_body">Your AI-powered expense tracker that automatically detects transactions from SMS messages.</string>
+    <string name="onboarding_welcome_body">Private, offline money tracking. FinSight turns bank SMS and statements into clear spending, budgets and insights — all on your device.</string>
     <string name="onboarding_setup_heading">What you\'ll set up:</string>
     <string name="onboarding_setup_steps">1. Your profile\n2. SMS permissions for auto-detection\n3. Initial transaction scan\n4. Your main bank account</string>
     <string name="onboarding_name_title">What should we call you?</string>

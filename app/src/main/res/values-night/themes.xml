@@ -5,8 +5,8 @@
     
     <!-- Splash Screen theme for dark mode -->
     <style name="Theme.FinSight.SplashScreen" parent="Theme.SplashScreen">
-        <!-- Dark background color matching Material Design 3 dark theme -->
-        <item name="windowSplashScreenBackground">#000000</item>
+        <!-- Deep FinSight navy splash background -->
+        <item name="windowSplashScreenBackground">#06111D</item>
         
         <!-- Use the app icon as splash icon -->
         <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>

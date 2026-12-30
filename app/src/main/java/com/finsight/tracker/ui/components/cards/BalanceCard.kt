@@ -216,7 +216,7 @@ fun BalanceCard(
                 isExpanded = !isExpanded
             },
             modifier = modifier.fillMaxWidth(),
-            shape = androidx.compose.foundation.shape.RoundedCornerShape(22.dp),
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(28.dp),
             color = fill,
             // The card's ink, as onColoredFill nudged it: it's also the press and focus layer.
             contentColor = MaterialTheme.colorScheme.onSurface,
@@ -227,14 +227,15 @@ fun BalanceCard(
                     .drawWithCache {
                         val center = Offset(size.width, -20.dp.toPx())
                         val radius = 172.dp.toPx()
+                        val accent = outer.primary
                         val wash = Brush.radialGradient(
-                            listOf(Color(0x222FC9A4), Color.Transparent), center, radius
+                            listOf(accent.copy(alpha = 0.22f), Color.Transparent), center, radius
                         )
                         val line = Stroke(0.8.dp.toPx())
                         onDrawBehind {
                             drawRect(wash)
-                            repeat(5) { index ->
-                                drawCircle(Color(0x1424CBA8), radius - index * 10.dp.toPx(), center, style = line)
+                            repeat(4) { index ->
+                                drawCircle(accent.copy(alpha = 0.10f), radius - index * 12.dp.toPx(), center, style = line)
                             }
                         }
                     }

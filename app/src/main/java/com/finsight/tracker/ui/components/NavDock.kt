@@ -162,7 +162,7 @@ internal fun DockedActionButton(
                 shape = shape
             )
             .clip(shape)
-            .background(MaterialTheme.colorScheme.primary)
+            .background(MaterialTheme.colorScheme.primaryContainer)
             .combinedClickable(
                 interactionSource = interactionSource,
                 indication = LocalIndication.current,
@@ -192,14 +192,14 @@ internal fun DockedActionButton(
             label = "dockedActionFace"
         ) { state ->
             when (state) {
-                DockFace.Loading -> LoadingIndicator(color = MaterialTheme.colorScheme.onPrimary)
+                DockFace.Loading -> LoadingIndicator(color = MaterialTheme.colorScheme.onPrimaryContainer)
                 is DockFace.Result -> {
                     val announce = pluralStringResource(R.plurals.dock_result_description, state.count, state.count)
                     Text(
                         text = if (state.count > DOCK_RESULT_MAX) stringResource(R.string.dock_result_many, DOCK_RESULT_MAX)
                         else stringResource(R.string.dock_result_new, state.count),
                         style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.onPrimary,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer,
                         maxLines = 1,
                         softWrap = false,
                         modifier = Modifier.semantics {
@@ -211,7 +211,7 @@ internal fun DockedActionButton(
                 DockFace.Idle -> Icon(
                     imageVector = action.icon,
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onPrimary,
+                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
                     modifier = Modifier.size(Dimensions.Icon.medium)
                 )
             }

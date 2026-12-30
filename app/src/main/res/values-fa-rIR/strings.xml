@@ -43,8 +43,8 @@
          section on F-Droid builds (which have no Play billing). Intentionally
          public (a name-based UPI VPA, not a phone number). -->
     <string name="support_title">حمایت از توسعه</string>
-    <string name="support_subtitle">ساخته شده توسط یک توسعه‌دهنده مستقل — یک انعام کوچک به ادامه کار کمک می‌کند 🦉</string>
-    <string name="support_dialog_body">FinSight رایگان و متن‌باز است و توسط یک توسعه‌دهنده مستقل ساخته شده است. همه چیز در این نسخه از قبل باز است. اگر برایتان مفید است، یک انعام به ادامه کار آن کمک می‌کند 🦉</string>
+    <string name="support_subtitle">ساخته شده توسط یک توسعه‌دهنده مستقل — یک انعام کوچک به ادامه کار کمک می‌کند ✨</string>
+    <string name="support_dialog_body">FinSight رایگان و متن‌باز است و توسط یک توسعه‌دهنده مستقل ساخته شده است. همه چیز در این نسخه از قبل باز است. اگر برایتان مفید است، یک انعام به ادامه کار آن کمک می‌کند ✨</string>
     <string name="support_pay_via_upi">پرداخت از طریق UPI</string>
     <string name="support_close">بستن</string>
     <string name="support_copy_upi_id">کپی شناسه UPI</string>

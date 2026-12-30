@@ -128,25 +128,25 @@ data class SharePalette(
 
 fun ShareTheme.palette(): SharePalette = when (this) {
     ShareTheme.MIDNIGHT -> SharePalette(
-        top = Color(0xFF0B0E13), bottom = Color(0xFF141B26),
-        glow = Color(0x40FFB74D), glowSecondary = Color(0x00000000),
-        text = Color(0xFFEFF3F8), muted = Color(0xFF8D99AA),
-        accent = Color(0xFFFFB74D), good = Color(0xFF7FE0A7), bad = Color(0xFFFF8F87),
-        track = Color(0xFF222B37),
+        top = Color(0xFF071627), bottom = Color(0xFF0E2C44),
+        glow = Color(0x334FE0B8), glowSecondary = Color(0x00000000),
+        text = Color(0xFFEAF6FF), muted = Color(0xFF9DB4C8),
+        accent = Color(0xFF6FEBC2), good = Color(0xFF7FE0A7), bad = Color(0xFFFF9A93),
+        track = Color(0xFF1B3B55),
     )
     ShareTheme.AURORA -> SharePalette(
-        top = Color(0xFF081A2B), bottom = Color(0xFF1C1140),
-        glow = Color(0x5530D5C8), glowSecondary = Color(0x55A78BFA),
-        text = Color(0xFFF2F5FF), muted = Color(0xFFA3AECB),
-        accent = Color(0xFF5EEAD4), good = Color(0xFFA7F3D0), bad = Color(0xFFFDA4AF),
-        track = Color(0xFF26304F),
+        top = Color(0xFF06131F), bottom = Color(0xFF103B3D),
+        glow = Color(0x446FEBC2), glowSecondary = Color(0x332C6E9B),
+        text = Color(0xFFEAFBF6), muted = Color(0xFFA3C4C2),
+        accent = Color(0xFF6FEBC2), good = Color(0xFFA7F3D0), bad = Color(0xFFFFB4AB),
+        track = Color(0xFF1E4245),
     )
     ShareTheme.PAPER -> SharePalette(
-        top = Color(0xFFF8F3EA), bottom = Color(0xFFEDE3D2),
-        glow = Color(0x33E8590C), glowSecondary = Color(0x00000000),
-        text = Color(0xFF1E1B17), muted = Color(0xFF6B6358),
-        accent = Color(0xFFC2410C), good = Color(0xFF2E7A4E), bad = Color(0xFFB42330),
-        track = Color(0xFFE0D5C2),
+        top = Color(0xFFF8F5EF), bottom = Color(0xFFEDE7DC),
+        glow = Color(0x33A8D8C0), glowSecondary = Color(0x00000000),
+        text = Color(0xFF141D26), muted = Color(0xFF5F6B76),
+        accent = Color(0xFF0B6B58), good = Color(0xFF1E7A4F), bad = Color(0xFFB42330),
+        track = Color(0xFFDDD4C7),
     )
 }
 

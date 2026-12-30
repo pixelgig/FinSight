@@ -267,7 +267,8 @@ fun FinSightBottomNavigation(
                         brush = Brush.verticalGradient(
                             colors = listOf(
                                 Color.Transparent,
-                                MaterialTheme.colorScheme.surface
+                                MaterialTheme.colorScheme.background.copy(alpha = 0.86f),
+                                MaterialTheme.colorScheme.background
                             )
                         )
                     )
@@ -386,7 +387,7 @@ private fun ChatDockButton(
                 .size(Dimensions.Component.floatingNavHeight)
                 .shadow(if (elevated) Dimensions.Elevation.bottomBar else Dimensions.Elevation.none, shape)
                 .clip(shape)
-                .background(MaterialTheme.colorScheme.primaryContainer)
+                .background(MaterialTheme.colorScheme.primary)
                 .selectable(
                     selected = selected,
                     onClick = onClick,
@@ -403,8 +404,8 @@ private fun ChatDockButton(
                 mood = reaction?.mood ?: MascotMood.Calm,
                 value = reaction?.value ?: 0f,
                 cue = reaction?.cue,
-                tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                containerColor = MaterialTheme.colorScheme.primaryContainer
+                tint = MaterialTheme.colorScheme.onPrimary,
+                containerColor = MaterialTheme.colorScheme.primary
             )
         }
     }
@@ -420,12 +421,15 @@ private fun FloatingNavPill(
     hazeState: HazeState,
     modifier: Modifier = Modifier,
 ) {
-    val shape = RoundedCornerShape(24.dp)
+    val shape = RoundedCornerShape(26.dp)
+    val colors = MaterialTheme.colorScheme
     Row(
         modifier = modifier.height(Dimensions.Component.floatingNavHeight)
-            .shadow(8.dp, shape).clip(shape)
+            .shadow(6.dp, shape, ambientColor = Color.Black.copy(alpha = 0.18f), spotColor = Color.Black.copy(alpha = 0.22f))
+            .clip(shape)
             .then(if (blurEffects) Modifier.frostedBlur(hazeState) else Modifier)
-            .background(Color(0xFF102337).copy(alpha = if (blurEffects) 0.92f else 1f))
+            .background(colors.surfaceContainerHigh.copy(alpha = if (blurEffects) 0.82f else 1f))
+            .border(Dimensions.Component.hairline, colors.outlineVariant.copy(alpha = 0.7f), shape)
             .padding(5.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -433,13 +437,13 @@ private fun FloatingNavPill(
             val active = index == selectedIndex
             Box(
                 modifier = Modifier.weight(1f).fillMaxHeight()
-                    .clip(RoundedCornerShape(19.dp))
-                    .background(if (active) Color(0xFF9DF7D7) else Color.Transparent)
+                    .clip(RoundedCornerShape(21.dp))
+                    .background(if (active) colors.primary else Color.Transparent)
                     .selectable(selected = active, role = Role.Tab, onClick = { onSelect(item) }),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(item.icon, stringResource(item.titleRes),
-                    tint = if (active) Color(0xFF102337) else Color(0xFFDAE6F0),
+                    tint = if (active) colors.onPrimary else colors.onSurfaceVariant,
                     modifier = Modifier.size(23.dp))
             }
         }
